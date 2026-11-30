@@ -48,8 +48,8 @@
 .sc .sc-corner{position:absolute;top:30px;left:34px;margin:0;font-size:62px}
 .sc .sc-pg:not(.sc-list) .sc-corner{position:static;font-size:72px}
 .sc .sc-list{justify-content:flex-start;padding:112px 30px 252px}
-.sc .sc-list .sc-kick{top:47px;right:40px;line-height:1}
-.sc .sc-list .sc-tag{top:44px;font-size:36px;letter-spacing:.04em}
+.sc .sc-list .sc-kick{display:none}
+.sc .sc-list .sc-tag{top:38px;font-size:52px;letter-spacing:.02em}
 .sc .sc-list h2{margin:0 0 16px;font-size:84px}
 .sc .sc-list ul{flex:1;display:flex;flex-direction:column;gap:22px;min-height:0;margin-top:20px}
 .sc .sc-list li{flex:1 1 auto}
