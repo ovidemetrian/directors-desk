@@ -27,6 +27,11 @@
     {k:'',end:true,t:''}
   ];
   if(NEW)PAGES.unshift({k:'',title:true,t:''}); /* the title page opens the story and closes it */
+  /* test link: the splash font lives inside the app (splash-font.css), asked for before anything moves */
+  let fontIn=Promise.resolve();
+  if(NEW){const l=document.createElement('link');l.rel='stylesheet';l.href='splash-font.css';
+    fontIn=new Promise(r=>{l.onload=l.onerror=r;}).then(()=>document.fonts&&document.fonts.load?document.fonts.load('700 100px "DeskSplash"'):0).catch(()=>{});
+    document.head.append(l);}
 
   const W=1000,H=1950; /* a long modern phone shape; the same picture on every screen */
   const css=`
@@ -103,6 +108,7 @@
 /* Test link opening: only the title moves. Glass, grid and keys stand still; the two words come from deep inside,
    far away at the horizon, and grow to full size in 3 s */
 .sc.sc-boot .sc-pg{transition:none}
+.sc.sc-new{--display:'DeskSplash','Barlow Condensed','Arial Narrow',sans-serif} /* test link: the app's own copy of the title font */
 .sc.sc-new .sc-key.org{background:linear-gradient(180deg,rgba(255,214,64,.85),rgba(244,179,34,.85))} /* test link: a truly yellow middle key */
 .sc.sc-new .sc-title .sc-corner{opacity:0}
 .sc.sc-new .sc-title .sc-corner.sc-zoom{opacity:1;animation:scZoom 3s cubic-bezier(.3,.55,.4,1) both}
@@ -127,13 +133,15 @@
 <div class="sc-keys"><button type="button" class="sc-key red" id="scBack">Back</button><button type="button" class="sc-key org" id="scMid"></button><button type="button" class="sc-key blu" id="scNext">Next</button></div></div>`;
 
   const mount=()=>{
-    if(NEW){sc.classList.add('sc-new','sc-boot');document.body.append(sc);fit();show(0);unveil();hold=Infinity;raf=requestAnimationFrame(tick);
-      setTimeout(()=>sc.classList.remove('sc-boot'),100);
-      /* ask for the real fonts by name and wait for them, so no letter changes shape mid-flight (fonts.ready alone can answer too early) */
-      const want=document.fonts&&document.fonts.load?Promise.all(['700 100px "Barlow Condensed"','600 100px "Barlow Condensed"','400 40px "IBM Plex Sans"'].map(f=>document.fonts.load(f).catch(()=>{}))):Promise.resolve();
-      const ready=Promise.race([want.then(()=>document.fonts.ready),new Promise(r=>setTimeout(r,2500))]);
-      ready.then(()=>requestAnimationFrame(()=>{$m('.sc-title .sc-corner').classList.add('sc-zoom');hold=performance.now()+3000;}));
-      setTimeout(()=>{try{$m('#scNext').focus();}catch(_){}},60);return;}
+    if(NEW){
+      /* the black cover with the horizon holds until the app's own splash font is in; then the whole scene appears at once,
+         complete (no empty keys, no letter changing shape), and only the title starts its flight */
+      Promise.race([fontIn,new Promise(r=>setTimeout(r,2500))]).then(()=>{
+        sc.classList.add('sc-new','sc-boot');document.body.append(sc);fit();show(0);hold=Infinity;raf=requestAnimationFrame(tick);
+        requestAnimationFrame(()=>requestAnimationFrame(()=>{unveil();sc.classList.remove('sc-boot');
+          $m('.sc-title .sc-corner').classList.add('sc-zoom');hold=performance.now()+3000;}));
+        setTimeout(()=>{try{$m('#scNext').focus();}catch(_){}},60);});
+      return;}
     document.body.append(sc);fit();show(0);raf=requestAnimationFrame(tick);setTimeout(()=>{try{$m('#scNext').focus();}catch(_){}},60);};
   const $m=s=>sc.querySelector(s);
   const stage=()=>sc.querySelector('.sc-stage');
