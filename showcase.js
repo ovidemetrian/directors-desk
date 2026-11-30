@@ -4,7 +4,7 @@
 (function(){
   let seen=false;try{seen=sessionStorage.getItem('desk.showcase')==='1';}catch(_){}
   const NEW=true; /* the new opening is live (tested on the ?new link first) */
-  const TRY=/[?&]new\b/.test(location.search); /* test link for the next changes; the live app stays as it is */
+  const TRY=true; /* dissolves and the matching last frame: approved on the ?new link, now live */
   const force=NEW||/[?&]story\b/.test(location.search);
   const unveil=()=>document.documentElement.classList.remove('sc-wait'); /* lifts the black cover sw.js adds on the test link */
   if((seen&&!force)||location.hash||!document.getElementById('introCard')){unveil();return;} /* the desk only, never Crew Radio */
