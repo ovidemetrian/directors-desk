@@ -33,8 +33,20 @@
 .sc .hz{position:absolute;left:0;right:0;top:80%;height:2px;background:#8fe9ff;box-shadow:0 0 16px 3px rgba(0,190,255,.6),0 0 60px 12px rgba(0,120,255,.22);pointer-events:none}
 .sc::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:rgba(0,0,0,.25)} /* dims the moving background only; the glass sits above it */
 .sc .sc-stage{z-index:2}
+/* The glass rim: a thin light frame that slowly turns through sky blue, warm yellow and soft red, like light moving on glass,
+   and the same colours glow a little way into the glass from the edge. Very slow on purpose. */
+@property --scA{syntax:'<angle>';inherits:false;initial-value:0deg}
+.sc .sc-stage::before{content:'';position:absolute;inset:-2px;border-radius:46px;padding:3px;pointer-events:none;z-index:3;
+  background:conic-gradient(from var(--scA),#bfe6ff,#fff4c8,#ffd27a,#ffb3a6,#e8f6ff,#9fd8ff,#ffe7a0,#ffc2b8,#bfe6ff);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:.9;animation:scRim 28s linear infinite}
+.sc .sc-stage::after{content:'';position:absolute;inset:0;border-radius:44px;pointer-events:none;z-index:3;animation:scGlow 21s ease-in-out infinite}
+@keyframes scRim{to{--scA:360deg}}
+@keyframes scGlow{0%,100%{box-shadow:inset 0 0 30px 3px rgba(150,210,255,.4),inset 0 0 80px rgba(150,210,255,.13)}
+  33%{box-shadow:inset 0 0 30px 3px rgba(255,220,130,.38),inset 0 0 80px rgba(255,220,130,.12)}
+  66%{box-shadow:inset 0 0 30px 3px rgba(255,160,145,.36),inset 0 0 80px rgba(255,160,145,.11)}}
 .sc .sc-stage{position:relative;width:${W}px;height:${H}px;flex:none;transform-origin:center;border-radius:44px;
-  background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.08));border:2px solid rgba(255,255,255,.34);box-shadow:0 0 0 1px rgba(0,0,0,.5),0 30px 90px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.22)}
+  background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.08));border:2px solid rgba(255,255,255,.1);box-shadow:0 0 0 1px rgba(0,0,0,.5),0 30px 90px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.22)}
 .sc .sc-pg{position:absolute;inset:0;padding:120px 64px 250px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-transform:uppercase;opacity:0;transform:translateX(60px);transition:opacity .6s ease,transform .6s ease;pointer-events:none}
 .sc .sc-pg.on{opacity:1;transform:none;pointer-events:auto}
 .sc .sc-pg.sc-out{transform:translateX(-60px)}
@@ -83,7 +95,7 @@
 .sc .sc-key.blu{background:linear-gradient(180deg,rgba(26,67,176,.82),rgba(13,42,120,.82))}
 .sc .sc-bar{position:absolute;left:90px;right:90px;bottom:176px;height:6px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}
 .sc .sc-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f4b322,#fff,#8fb3ff)}
-@media (prefers-reduced-motion:reduce){.sc .sc-pg{transition:none}}
+@media (prefers-reduced-motion:reduce){.sc .sc-pg{transition:none}.sc .sc-stage::before,.sc .sc-stage::after{animation:none}}
 `;
   const st=document.createElement('style');st.textContent=css;document.head.append(st);
 
