@@ -110,10 +110,13 @@
 .sc.sc-boot .sc-pg{transition:none}
 .sc.sc-new{--display:'DeskSplash','Barlow Condensed','Arial Narrow',sans-serif} /* test link: the app's own copy of the title font */
 .sc.sc-new .sc-key.org{background:linear-gradient(180deg,rgba(255,214,64,.85),rgba(244,179,34,.85))} /* test link: a truly yellow middle key */
-.sc.sc-new .sc-title .sc-corner{opacity:0}
+.sc.sc-new{z-index:101} /* test link: above the black cover, so the scene can fade up out of it */
+.sc.sc-new.sc-fade{animation:scIn .9s ease-out both}
+@keyframes scIn{from{opacity:0}to{opacity:1}}
+.sc.sc-new .sc-title .sc-corner{opacity:0;will-change:transform,opacity} /* its own layer: the flight stays smooth even while the desk loads underneath */
 .sc.sc-new .sc-title .sc-corner.sc-zoom{opacity:1;animation:scZoom 3s cubic-bezier(.3,.55,.4,1) both}
 @keyframes scZoom{from{opacity:0;transform:translateY(-50%) scale(.02)}15%{opacity:1}to{opacity:1;transform:translateY(-50%) scale(1)}}
-@media (prefers-reduced-motion:reduce){.sc.sc-new .sc-title .sc-corner.sc-zoom{animation:none}.sc .sc-pg{transition:none}.sc .sc-stage::before,.sc .sc-stage::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.sc.sc-new.sc-fade,.sc.sc-new .sc-title .sc-corner.sc-zoom{animation:none}.sc .sc-pg{transition:none}.sc .sc-stage::before,.sc .sc-stage::after{animation:none}}
 `;
   const st=document.createElement('style');st.textContent=css;document.head.append(st);
 
@@ -138,8 +141,9 @@
          complete (no empty keys, no letter changing shape), and only the title starts its flight */
       Promise.race([fontIn,new Promise(r=>setTimeout(r,2500))]).then(()=>{
         sc.classList.add('sc-new','sc-boot');document.body.append(sc);fit();show(0);hold=Infinity;raf=requestAnimationFrame(tick);
-        requestAnimationFrame(()=>requestAnimationFrame(()=>{unveil();sc.classList.remove('sc-boot');
-          $m('.sc-title .sc-corner').classList.add('sc-zoom');hold=performance.now()+3000;}));
+        sc.classList.add('sc-fade'); /* the scene fades up out of the black, the title already on its way */
+        requestAnimationFrame(()=>requestAnimationFrame(()=>{sc.classList.remove('sc-boot');
+          $m('.sc-title .sc-corner').classList.add('sc-zoom');hold=performance.now()+3000;setTimeout(unveil,1000);}));
         setTimeout(()=>{try{$m('#scNext').focus();}catch(_){}},60);});
       return;}
     document.body.append(sc);fit();show(0);raf=requestAnimationFrame(tick);setTimeout(()=>{try{$m('#scNext').focus();}catch(_){}},60);};
