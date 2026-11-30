@@ -101,11 +101,11 @@
 .sc .sc-bar{position:absolute;left:90px;right:90px;bottom:176px;height:6px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}
 .sc .sc-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f4b322,#fff,#8fb3ff)}
 /* Test link opening: only the title moves. Glass, grid and keys stand still; the two words come from deep inside,
-   far away at the horizon, and grow to full size in 2 s */
+   far away at the horizon, and grow to full size in 3 s */
 .sc.sc-boot .sc-pg{transition:none}
 .sc.sc-new .sc-key.org{background:linear-gradient(180deg,rgba(255,214,64,.85),rgba(244,179,34,.85))} /* test link: a truly yellow middle key */
 .sc.sc-new .sc-title .sc-corner{opacity:0}
-.sc.sc-new .sc-title .sc-corner.sc-zoom{opacity:1;animation:scZoom 2s cubic-bezier(.3,.55,.4,1) both}
+.sc.sc-new .sc-title .sc-corner.sc-zoom{opacity:1;animation:scZoom 3s cubic-bezier(.3,.55,.4,1) both}
 @keyframes scZoom{from{opacity:0;transform:translateY(-50%) scale(.02)}15%{opacity:1}to{opacity:1;transform:translateY(-50%) scale(1)}}
 @media (prefers-reduced-motion:reduce){.sc.sc-new .sc-title .sc-corner.sc-zoom{animation:none}.sc .sc-pg{transition:none}.sc .sc-stage::before,.sc .sc-stage::after{animation:none}}
 `;
@@ -129,8 +129,10 @@
   const mount=()=>{
     if(NEW){sc.classList.add('sc-new','sc-boot');document.body.append(sc);fit();show(0);unveil();hold=Infinity;raf=requestAnimationFrame(tick);
       setTimeout(()=>sc.classList.remove('sc-boot'),100);
-      const ready=Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,1200))]);
-      ready.then(()=>{$m('.sc-title .sc-corner').classList.add('sc-zoom');hold=performance.now()+2000;});
+      /* ask for the real fonts by name and wait for them, so no letter changes shape mid-flight (fonts.ready alone can answer too early) */
+      const want=document.fonts&&document.fonts.load?Promise.all(['700 100px "Barlow Condensed"','600 100px "Barlow Condensed"','400 40px "IBM Plex Sans"'].map(f=>document.fonts.load(f).catch(()=>{}))):Promise.resolve();
+      const ready=Promise.race([want.then(()=>document.fonts.ready),new Promise(r=>setTimeout(r,2500))]);
+      ready.then(()=>requestAnimationFrame(()=>{$m('.sc-title .sc-corner').classList.add('sc-zoom');hold=performance.now()+3000;}));
       setTimeout(()=>{try{$m('#scNext').focus();}catch(_){}},60);return;}
     document.body.append(sc);fit();show(0);raf=requestAnimationFrame(tick);setTimeout(()=>{try{$m('#scNext').focus();}catch(_){}},60);};
   const $m=s=>sc.querySelector(s);
