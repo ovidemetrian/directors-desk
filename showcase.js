@@ -103,6 +103,7 @@
 /* Test link opening: only the title moves. Glass, grid and keys stand still; the two words come from deep inside,
    far away at the horizon, and grow to full size in 2 s */
 .sc.sc-boot .sc-pg{transition:none}
+.sc.sc-new .sc-key.org{background:linear-gradient(180deg,rgba(255,214,64,.85),rgba(244,179,34,.85))} /* test link: a truly yellow middle key */
 .sc.sc-new .sc-title .sc-corner{opacity:0}
 .sc.sc-new .sc-title .sc-corner.sc-zoom{opacity:1;animation:scZoom 2s cubic-bezier(.3,.55,.4,1) both}
 @keyframes scZoom{from{opacity:0;transform:translateY(-50%) scale(.02)}15%{opacity:1}to{opacity:1;transform:translateY(-50%) scale(1)}}
