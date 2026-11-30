@@ -3,8 +3,10 @@
    Design by Ovi Demetrian. Built with Claude. */
 (function(){
   let seen=false;try{seen=sessionStorage.getItem('desk.showcase')==='1';}catch(_){}
-  const force=/[?&]story\b/.test(location.search);
-  if((seen&&!force)||location.hash||!document.getElementById('introCard'))return; /* the desk only, never Crew Radio */
+  const NEW=/[?&]new\b/.test(location.search); /* test link: the new opening, live app untouched */
+  const force=NEW||/[?&]story\b/.test(location.search);
+  const unveil=()=>document.documentElement.classList.remove('sc-wait'); /* lifts the black cover sw.js adds on the test link */
+  if((seen&&!force)||location.hash||!document.getElementById('introCard')){unveil();return;} /* the desk only, never Crew Radio */
 
   const PAGES=[
     {k:'Director\'s Desk',cover:true,
@@ -24,6 +26,7 @@
       ['Then','the first real show']]},
     {k:'',end:true,t:''}
   ];
+  if(NEW)PAGES.unshift({k:'',title:true,t:''}); /* the title page opens the story and closes it */
 
   const W=1000,H=1950; /* a long modern phone shape; the same picture on every screen */
   const css=`
@@ -97,7 +100,13 @@
 .sc .sc-key.blu{background:linear-gradient(180deg,rgba(26,67,176,.6),rgba(13,42,120,.6))}
 .sc .sc-bar{position:absolute;left:90px;right:90px;bottom:176px;height:6px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}
 .sc .sc-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f4b322,#fff,#8fb3ff)}
-@media (prefers-reduced-motion:reduce){.sc .sc-pg{transition:none}.sc .sc-stage::before,.sc .sc-stage::after{animation:none}}
+/* Test link opening: only the title moves. Glass, grid and keys stand still; the two words come from deep inside,
+   far away at the horizon, and grow to full size in 2 s */
+.sc.sc-boot .sc-pg{transition:none}
+.sc.sc-new .sc-title .sc-corner{opacity:0}
+.sc.sc-new .sc-title .sc-corner.sc-zoom{opacity:1;animation:scZoom 2s cubic-bezier(.3,.55,.4,1) both}
+@keyframes scZoom{from{opacity:0;transform:translateY(-50%) scale(.02)}15%{opacity:1}to{opacity:1;transform:translateY(-50%) scale(1)}}
+@media (prefers-reduced-motion:reduce){.sc.sc-new .sc-title .sc-corner.sc-zoom{animation:none}.sc .sc-pg{transition:none}.sc .sc-stage::before,.sc .sc-stage::after{animation:none}}
 `;
   const st=document.createElement('style');st.textContent=css;document.head.append(st);
 
@@ -105,7 +114,7 @@
 
   const esc=s=>s;
   const pageHTML=(p,i)=>{
-    let h=`<section class="sc-pg${p.cover?' sc-cover':''}${p.end?' sc-end':''}${p.items?' sc-list':''}" data-i="${i}" aria-hidden="true">`+(p.cover?'<p class="sc-mark">Director\'s Desk</p>':(p.end?'<p class="sc-mark sc-corner"><span>Director\'s</span><span>Desk</span></p>':'<p class="sc-mark sc-corner sc-tag">An EPIC show run by an EPIC/OS</p>')+'<p class="sc-kick">'+esc(p.k)+'</p>')+(p.t?`<h2>${p.t}</h2>`:'');
+    let h=`<section class="sc-pg${p.cover?' sc-cover':''}${p.end||p.title?' sc-end':''}${p.title?' sc-title':''}${p.items?' sc-list':''}" data-i="${i}" aria-hidden="true">`+(p.cover?'<p class="sc-mark">Director\'s Desk</p>':(p.end||p.title?'<p class="sc-mark sc-corner"><span>Director\'s</span><span>Desk</span></p>':'<p class="sc-mark sc-corner sc-tag">An EPIC show run by an EPIC/OS</p>')+'<p class="sc-kick">'+esc(p.k)+'</p>')+(p.t?`<h2>${p.t}</h2>`:'');
     if(p.s)h+=`<p class="sc-sub">${p.s}</p>`;
     if(p.items)h+='<ul>'+p.items.map(([b,s])=>`<li><b>${b}</b><span>${s}</span></li>`).join('')+'</ul>';
     if(p.end)h+='<p class="sc-credit">Design by Ovi Demetrian</p>';
@@ -116,7 +125,13 @@
 <div class="sc-dots">${PAGES.map(()=>'<b></b>').join('')}</div>
 <div class="sc-keys"><button type="button" class="sc-key red" id="scBack">Back</button><button type="button" class="sc-key org" id="scMid"></button><button type="button" class="sc-key blu" id="scNext">Next</button></div></div>`;
 
-  const mount=()=>{document.body.append(sc);fit();show(0);raf=requestAnimationFrame(tick);setTimeout(()=>{try{$m('#scNext').focus();}catch(_){}},60);};
+  const mount=()=>{
+    if(NEW){sc.classList.add('sc-new','sc-boot');document.body.append(sc);fit();show(0);unveil();hold=Infinity;raf=requestAnimationFrame(tick);
+      setTimeout(()=>sc.classList.remove('sc-boot'),100);
+      const ready=Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,1200))]);
+      ready.then(()=>{$m('.sc-title .sc-corner').classList.add('sc-zoom');hold=performance.now()+2000;});
+      setTimeout(()=>{try{$m('#scNext').focus();}catch(_){}},60);return;}
+    document.body.append(sc);fit();show(0);raf=requestAnimationFrame(tick);setTimeout(()=>{try{$m('#scNext').focus();}catch(_){}},60);};
   const $m=s=>sc.querySelector(s);
   const stage=()=>sc.querySelector('.sc-stage');
   function fit(){const s=Math.min(innerWidth*.84/W,innerHeight*.93/H);stage().style.transform='scale('+s+')';
@@ -126,7 +141,7 @@
 
   /* The story plays by itself and loops forever: page after page, back to the start. The keys only steer it.
      No skip anywhere: the way into the desk is at the end of the story. */
-  let cur=0,playing=true,t0=0,raf=0;
+  let cur=0,playing=true,t0=0,raf=0,hold=0; /* hold: on the test link the first page waits for the title to arrive */
   const cv=sc.querySelector('.tg'),gx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;let HZ=0,DPR=1;
   /* the grid: square tiles rolling in forever on the floor, mirrored on the ceiling, meeting at the horizon in the middle of the screen */
   function grid(ms){if(!gx)return;const W=innerWidth,H=innerHeight,cx=W/2,hz=HZ,deep=H-hz;gx.setTransform(DPR,0,0,DPR,0,0);gx.clearRect(0,0,W,H);if(deep<8)return;
@@ -144,7 +159,7 @@
 
   const N=PAGES.length,wrap=i=>(i%N+N)%N,DUR=i=>PAGES[i].items?9000:6000;
   function tick(now){
-    if(!t0)t0=now;
+    if(!t0||now<hold)t0=now;
     const p=Math.min(1,(now-t0)/DUR(cur)),bar=$m('#scBar');if(bar)bar.style.width=(playing?p*100:0).toFixed(1)+'%';
     if(playing&&p>=1)show(cur+1);
     grid(now);raf=requestAnimationFrame(tick);
