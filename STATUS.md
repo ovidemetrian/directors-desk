@@ -4,13 +4,13 @@ Read this first. Update it with every change. Keep it under one screen.
 
 **Last updated:** 2026-11-30
 **Live:** https://ovidemetrian.github.io/directors-desk/
-**Version:** cache `desk-v77` (sw.js)
+**Version:** cache `desk-v80` (sw.js)
 
 ## Where it stands
 - **Desk** (`index.html`, tablet 10"+ / PC): working simulation. No real gear connected yet.
 - **Crew Radio** (`radio.html`, phone): works in the browser. The Android APK installs (needs developer mode) and is waiting for a show box to connect to.
 - **Show box** (`showbox/`): local server with relay, QR join and Q-SYS QRC bridge. Runs against a mock Core only.
-- **Splash** (`showcase.js`): opening approved by Ovi on Nov 30 and live. Black with the horizon from the first frame (sw.js adds the cover), the scene fades up, DIRECTOR / DESK flies in from the horizon (3 s) in the app's own font (`splash-font.css`, no Google). Story ends on DIRECTOR'S / DESK. Yellow middle key. Business-brochure tone, no AI lead, no HUSH, EpicOS (never Ubuntu), credits only on the last page.
+- **Splash** (`showcase.js`): approved by Ovi on Nov 30 and live. Black with the horizon from the first frame (sw.js adds the cover), the scene fades up, DIRECTOR / DESK flies in from the horizon (3 s) in the app's own font (`splash-font.css`, no Google), then dissolves over 2.5 s into the story. The story ends on the same DIRECTOR / DESK frame (dissolve in), with 60s show / Open desk. Each loop opens with the title flying in again. Yellow middle key. Business-brochure tone, no AI lead, no HUSH, EpicOS (never Ubuntu), credits only on the last page.
 
 ## How changes go out
 - Test first, then live: changes go behind a test link (`?new`) until Ovi checks them on his phone and says "make it live".
