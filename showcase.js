@@ -4,8 +4,7 @@
 (function(){
   let seen=false;try{seen=sessionStorage.getItem('desk.showcase')==='1';}catch(_){}
   const force=/[?&]story\b/.test(location.search);
-  const unveil=()=>document.documentElement.classList.remove('sc-wait'); /* lifts the page's black veil, if it has one */
-  if((seen&&!force)||location.hash||!document.getElementById('introCard')){unveil();return;} /* the desk only, never Crew Radio */
+  if((seen&&!force)||location.hash||!document.getElementById('introCard'))return; /* the desk only, never Crew Radio */
 
   const PAGES=[
     {k:'Director\'s Desk',cover:true,
@@ -43,15 +42,10 @@
   opacity:.9;animation:scRim 14s linear infinite}
 .sc .sc-stage::after{content:'';position:absolute;inset:0;border-radius:44px;pointer-events:none;z-index:3;animation:scGlow 10s ease-in-out infinite}
 @keyframes scRim{to{--scA:360deg}}
-/* The entrance: the glass flies in from far away at the horizon and grows to full size; the grid fades up first */
-.sc .tg,.sc .hz{animation:scFade .9s ease-out both} /* the black stays solid; only the grid fades up */
-.sc .sc-stage.sc-enter{animation:scEnter 2.6s cubic-bezier(.12,.8,.25,1) .5s both}
-@keyframes scFade{from{opacity:0}to{opacity:1}}
-@keyframes scEnter{from{transform:scale(calc(var(--s,1)*.02));opacity:0}25%{opacity:1}to{transform:scale(var(--s,1));opacity:1}}
 @keyframes scGlow{0%,100%{box-shadow:inset 0 0 30px 3px rgba(150,210,255,.4),inset 0 0 80px rgba(150,210,255,.13)}
   33%{box-shadow:inset 0 0 30px 3px rgba(255,220,130,.38),inset 0 0 80px rgba(255,220,130,.12)}
   66%{box-shadow:inset 0 0 30px 3px rgba(255,160,145,.36),inset 0 0 80px rgba(255,160,145,.11)}}
-.sc .sc-stage{position:relative;width:${W}px;height:${H}px;flex:none;transform-origin:center;transform:scale(var(--s,1));border-radius:44px;
+.sc .sc-stage{position:relative;width:${W}px;height:${H}px;flex:none;transform-origin:center;border-radius:44px;
   background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.08));border:2px solid rgba(255,255,255,.1);box-shadow:0 0 0 1px rgba(0,0,0,.5),0 30px 90px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.22)}
 .sc .sc-pg{position:absolute;inset:0;padding:120px 64px 250px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-transform:uppercase;opacity:0;transform:translateX(60px);transition:opacity .6s ease,transform .6s ease;pointer-events:none}
 .sc .sc-pg.on{opacity:1;transform:none;pointer-events:auto}
@@ -103,7 +97,7 @@
 .sc .sc-key.blu{background:linear-gradient(180deg,rgba(26,67,176,.6),rgba(13,42,120,.6))}
 .sc .sc-bar{position:absolute;left:90px;right:90px;bottom:176px;height:6px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}
 .sc .sc-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f4b322,#fff,#8fb3ff)}
-@media (prefers-reduced-motion:reduce){.sc .tg,.sc .hz,.sc .sc-stage.sc-enter{animation:none}.sc .sc-pg{transition:none}.sc .sc-stage::before,.sc .sc-stage::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.sc .sc-pg{transition:none}.sc .sc-stage::before,.sc .sc-stage::after{animation:none}}
 `;
   const st=document.createElement('style');st.textContent=css;document.head.append(st);
 
@@ -122,17 +116,17 @@
 <div class="sc-dots">${PAGES.map(()=>'<b></b>').join('')}</div>
 <div class="sc-keys"><button type="button" class="sc-key red" id="scBack">Back</button><button type="button" class="sc-key org" id="scMid"></button><button type="button" class="sc-key blu" id="scNext">Next</button></div></div>`;
 
-  const mount=()=>{document.body.append(sc);unveil();fit();stage().classList.add('sc-enter');hold=performance.now()+3100;show(0);raf=requestAnimationFrame(tick);setTimeout(()=>{try{$m('#scNext').focus();}catch(_){}},60);};
+  const mount=()=>{document.body.append(sc);fit();show(0);raf=requestAnimationFrame(tick);setTimeout(()=>{try{$m('#scNext').focus();}catch(_){}},60);};
   const $m=s=>sc.querySelector(s);
   const stage=()=>sc.querySelector('.sc-stage');
-  function fit(){const s=Math.min(innerWidth*.84/W,innerHeight*.93/H);stage().style.setProperty('--s',s);
+  function fit(){const s=Math.min(innerWidth*.84/W,innerHeight*.93/H);stage().style.transform='scale('+s+')';
     HZ=Math.round(innerHeight/2);const hz=sc.querySelector('.hz');if(hz)hz.style.top=HZ+'px';
     DPR=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*DPR;cv.height=innerHeight*DPR;}
   addEventListener('resize',fit);
 
   /* The story plays by itself and loops forever: page after page, back to the start. The keys only steer it.
      No skip anywhere: the way into the desk is at the end of the story. */
-  let cur=0,playing=true,t0=0,raf=0,hold=0; /* hold: the first page waits for the entrance to finish */
+  let cur=0,playing=true,t0=0,raf=0;
   const cv=sc.querySelector('.tg'),gx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;let HZ=0,DPR=1;
   /* the grid: square tiles rolling in forever on the floor, mirrored on the ceiling, meeting at the horizon in the middle of the screen */
   function grid(ms){if(!gx)return;const W=innerWidth,H=innerHeight,cx=W/2,hz=HZ,deep=H-hz;gx.setTransform(DPR,0,0,DPR,0,0);gx.clearRect(0,0,W,H);if(deep<8)return;
@@ -150,7 +144,7 @@
 
   const N=PAGES.length,wrap=i=>(i%N+N)%N,DUR=i=>PAGES[i].items?9000:6000;
   function tick(now){
-    if(!t0)t0=Math.max(now,hold);
+    if(!t0)t0=now;
     const p=Math.min(1,(now-t0)/DUR(cur)),bar=$m('#scBar');if(bar)bar.style.width=(playing?p*100:0).toFixed(1)+'%';
     if(playing&&p>=1)show(cur+1);
     grid(now);raf=requestAnimationFrame(tick);
