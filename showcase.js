@@ -39,8 +39,8 @@
 .sc .sc-stage::before{content:'';position:absolute;inset:-2px;border-radius:46px;padding:3px;pointer-events:none;z-index:3;
   background:conic-gradient(from var(--scA),#bfe6ff,#fff4c8,#ffd27a,#ffb3a6,#e8f6ff,#9fd8ff,#ffe7a0,#ffc2b8,#bfe6ff);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
-  opacity:.9;animation:scRim 28s linear infinite}
-.sc .sc-stage::after{content:'';position:absolute;inset:0;border-radius:44px;pointer-events:none;z-index:3;animation:scGlow 21s ease-in-out infinite}
+  opacity:.9;animation:scRim 14s linear infinite}
+.sc .sc-stage::after{content:'';position:absolute;inset:0;border-radius:44px;pointer-events:none;z-index:3;animation:scGlow 10s ease-in-out infinite}
 @keyframes scRim{to{--scA:360deg}}
 @keyframes scGlow{0%,100%{box-shadow:inset 0 0 30px 3px rgba(150,210,255,.4),inset 0 0 80px rgba(150,210,255,.13)}
   33%{box-shadow:inset 0 0 30px 3px rgba(255,220,130,.38),inset 0 0 80px rgba(255,220,130,.12)}
@@ -71,7 +71,9 @@
 .sc .sc-cover h2{font-size:82px;margin-top:80px;line-height:1.04}
 .sc .sc-cover h2 em{display:block;margin-top:34px;font-size:.84em;font-style:normal;color:#8fe9ff;text-shadow:0 0 28px rgba(0,190,255,.45)}
 .sc .sc-cover .sc-mark small{letter-spacing:.24em}
-.sc .sc-pg.sc-end .sc-corner{font-size:156px;line-height:.98;margin:0}
+/* Last page: the title split by the horizon, one word above the line and one below, mirrored */
+.sc .sc-pg.sc-end .sc-corner{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:64px;font-size:156px;line-height:.98;margin:0}
+.sc .sc-end .sc-corner span{display:block}
 .sc .sc-end .sc-kick{display:none}
 .sc .sc-sub{font-size:46px;line-height:1.3;color:#f4b322;margin:0}
 .sc .sc-end .sc-sub{font-size:44px;max-width:860px}
@@ -85,14 +87,14 @@
 .sc .sc-dots b{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.28)}
 .sc .sc-dots b.on{background:#f4b322;box-shadow:0 0 14px #f4b322}
 .sc .sc-keys{position:absolute;left:90px;right:90px;bottom:56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
-.sc .sc-key{height:96px;border:2px solid rgba(255,255,255,.35);border-radius:26px;color:#fff;font-family:var(--display);font-weight:700;font-size:40px;letter-spacing:.04em;text-transform:uppercase;line-height:1.05;padding:0 8px;white-space:nowrap;cursor:pointer;text-shadow:0 2px 3px rgba(0,0,0,.5);
+.sc .sc-key{height:96px;border:2px solid rgba(255,255,255,.35);border-radius:26px;color:#fff;font-family:var(--display);font-weight:700;font-size:52px;letter-spacing:.03em;text-transform:uppercase;line-height:1.05;padding:0 8px;white-space:nowrap;cursor:pointer;text-shadow:0 2px 3px rgba(0,0,0,.5);
   box-shadow:0 9px 0 rgba(0,0,0,.6),inset 0 3px 0 rgba(255,255,255,.35),0 18px 30px rgba(0,0,0,.5);transform:translateY(0);transition:transform .08s,box-shadow .08s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .sc .sc-key:active,.sc .sc-key.sc-down{transform:translateY(8px);border-color:#fff;box-shadow:0 1px 0 rgba(0,0,0,.6),inset 0 3px 0 rgba(255,255,255,.35),0 0 44px 6px rgba(255,255,255,.75)}
 /* pause: two plain bars drawn in the text colour, not an icon */
 .sc .sc-pz{display:inline-block;width:24px;height:30px;margin-right:12px;border-left:8px solid currentColor;border-right:8px solid currentColor;box-sizing:border-box;vertical-align:-2px}
-.sc .sc-key.red{background:linear-gradient(180deg,rgba(163,16,43,.82),rgba(116,9,28,.82))}
-.sc .sc-key.org{background:linear-gradient(180deg,rgba(244,179,34,.82),rgba(217,122,6,.82))}
-.sc .sc-key.blu{background:linear-gradient(180deg,rgba(26,67,176,.82),rgba(13,42,120,.82))}
+.sc .sc-key.red{background:linear-gradient(180deg,rgba(163,16,43,.6),rgba(116,9,28,.6))}
+.sc .sc-key.org{background:linear-gradient(180deg,rgba(244,179,34,.6),rgba(217,122,6,.6))}
+.sc .sc-key.blu{background:linear-gradient(180deg,rgba(26,67,176,.6),rgba(13,42,120,.6))}
 .sc .sc-bar{position:absolute;left:90px;right:90px;bottom:176px;height:6px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}
 .sc .sc-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f4b322,#fff,#8fb3ff)}
 @media (prefers-reduced-motion:reduce){.sc .sc-pg{transition:none}.sc .sc-stage::before,.sc .sc-stage::after{animation:none}}
@@ -103,7 +105,7 @@
 
   const esc=s=>s;
   const pageHTML=(p,i)=>{
-    let h=`<section class="sc-pg${p.cover?' sc-cover':''}${p.end?' sc-end':''}${p.items?' sc-list':''}" data-i="${i}" aria-hidden="true">`+(p.cover?'<p class="sc-mark">Director\'s Desk</p>':(p.end?'<p class="sc-mark sc-corner">Director\'s Desk</p>':'<p class="sc-mark sc-corner sc-tag">An EPIC show run by an EPIC/OS</p>')+'<p class="sc-kick">'+esc(p.k)+'</p>')+(p.t?`<h2>${p.t}</h2>`:'');
+    let h=`<section class="sc-pg${p.cover?' sc-cover':''}${p.end?' sc-end':''}${p.items?' sc-list':''}" data-i="${i}" aria-hidden="true">`+(p.cover?'<p class="sc-mark">Director\'s Desk</p>':(p.end?'<p class="sc-mark sc-corner"><span>Director\'s</span><span>Desk</span></p>':'<p class="sc-mark sc-corner sc-tag">An EPIC show run by an EPIC/OS</p>')+'<p class="sc-kick">'+esc(p.k)+'</p>')+(p.t?`<h2>${p.t}</h2>`:'');
     if(p.s)h+=`<p class="sc-sub">${p.s}</p>`;
     if(p.items)h+='<ul>'+p.items.map(([b,s])=>`<li><b>${b}</b><span>${s}</span></li>`).join('')+'</ul>';
     if(p.end)h+='<p class="sc-credit">Design by Ovi Demetrian</p>';
@@ -153,7 +155,7 @@
     sc.querySelectorAll('.sc-dots b').forEach((d,j)=>d.classList.toggle('on',j===cur));
     const p=PAGES[cur],back=$m('#scBack'),mid=$m('#scMid'),next=$m('#scNext');
     back.textContent='Back';
-    mid.style.fontSize=next.style.fontSize=p.end?'34px':''; /* the two longer last-page labels still fit on one line */
+    mid.style.fontSize=next.style.fontSize=p.end?'44px':''; /* the two longer last-page labels still fit on one line */
     if(p.end){mid.textContent='60s show';next.textContent='Open desk';}
     else{mid.innerHTML=playing?'<i class="sc-pz" aria-hidden="true"></i>Pause':'Play';next.textContent='Next';}
   }
