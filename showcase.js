@@ -111,6 +111,7 @@
 .sc.sc-boot .sc-pg{transition:none}
 /* test link: into and out of the title frames, the pages dissolve instead of sliding */
 .sc .sc-stage.sc-dis .sc-pg{transform:none;transition:opacity 1.1s ease}
+.sc .sc-stage.sc-dis.sc-slow .sc-pg{transition:opacity 2.5s ease} /* test link: the title fades out slowly into the next page */
 .sc.sc-new{--display:'DeskSplash','Barlow Condensed','Arial Narrow',sans-serif} /* test link: the app's own copy of the title font */
 .sc.sc-new .sc-key.org{background:linear-gradient(180deg,rgba(255,214,64,.85),rgba(244,179,34,.85))} /* test link: a truly yellow middle key */
 .sc.sc-new{z-index:101} /* test link: above the black cover, so the scene can fade up out of it */
@@ -175,7 +176,7 @@
     [dn,up].forEach(g=>{g.addColorStop(0,'rgba(0,0,0,.9)');g.addColorStop(1,'rgba(0,0,0,0)');});
     gx.fillStyle=dn;gx.fillRect(0,hz,W,d);gx.fillStyle=up;gx.fillRect(0,hz-d,W,d);}
 
-  const N=PAGES.length,wrap=i=>(i%N+N)%N,DUR=i=>PAGES[i].items?9000:6000;
+  const N=PAGES.length,wrap=i=>(i%N+N)%N,DUR=i=>TRY&&PAGES[i].title?400:PAGES[i].items?9000:6000; /* test link: right after the title lands, it starts fading out */
   function tick(now){
     if(!t0||now<hold)t0=now;
     const p=Math.min(1,(now-t0)/DUR(cur)),bar=$m('#scBar');if(bar)bar.style.width=(playing?p*100:0).toFixed(1)+'%';
@@ -184,7 +185,10 @@
   }
   function show(i){
     const was=PAGES[cur];cur=wrap(i);t0=0;
-    if(TRY){const now=PAGES[cur],t=p=>p&&(p.title||p.end);stage().classList.toggle('sc-dis',!!(t(was)||t(now)));}
+    if(TRY){const now=PAGES[cur],t=p=>p&&(p.title||p.end);stage().classList.toggle('sc-dis',!!(t(was)||t(now)));
+      stage().classList.toggle('sc-slow',!!(was&&was.title&&!now.title));
+      /* back to the title after a full cycle: it flies in again from the horizon */
+      if(now.title&&was&&was!==now){const c=$m('.sc-title .sc-corner');if(c){c.classList.remove('sc-zoom');void c.offsetWidth;c.classList.add('sc-zoom');hold=performance.now()+3000;}}}
     sc.querySelectorAll('.sc-pg').forEach((el,j)=>{el.classList.toggle('on',j===cur);el.classList.toggle('sc-out',j<cur);el.setAttribute('aria-hidden',j===cur?'false':'true');});
     sc.querySelectorAll('.sc-dots b').forEach((d,j)=>d.classList.toggle('on',j===cur));
     const p=PAGES[cur],back=$m('#scBack'),mid=$m('#scMid'),next=$m('#scNext');
