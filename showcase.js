@@ -5,7 +5,7 @@
   let seen=false;try{seen=sessionStorage.getItem('desk.showcase')==='1';}catch(_){}
   const NEW=true; /* the new opening is live (tested on the ?new link first) */
   const TRY=true; /* dissolves and the matching last frame: approved on the ?new link, now live */
-  const TRY2=/[?&]new\b/.test(location.search); /* test link: every page change dissolves, layers held steady */
+  const TRY2=true; /* every page change dissolves, layers held steady: live from v82 */
   const force=NEW||/[?&]story\b/.test(location.search);
   const unveil=()=>document.documentElement.classList.remove('sc-wait'); /* lifts the black cover sw.js adds on the test link */
   if((seen&&!force)||location.hash||!document.getElementById('introCard')){unveil();return;} /* the desk only, never Crew Radio */
