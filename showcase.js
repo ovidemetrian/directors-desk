@@ -5,6 +5,7 @@
   let seen=false;try{seen=sessionStorage.getItem('desk.showcase')==='1';}catch(_){}
   const NEW=true; /* the new opening is live (tested on the ?new link first) */
   const TRY=true; /* dissolves and the matching last frame: approved on the ?new link, now live */
+  const TRY2=/[?&]new\b/.test(location.search); /* test link: every page change dissolves, layers held steady */
   const force=NEW||/[?&]story\b/.test(location.search);
   const unveil=()=>document.documentElement.classList.remove('sc-wait'); /* lifts the black cover sw.js adds on the test link */
   if((seen&&!force)||location.hash||!document.getElementById('introCard')){unveil();return;} /* the desk only, never Crew Radio */
@@ -112,6 +113,7 @@
 /* test link: into and out of the title frames, the pages dissolve instead of sliding */
 .sc .sc-stage.sc-dis .sc-pg{transform:none;transition:opacity 1.1s ease}
 .sc .sc-stage.sc-dis.sc-slow .sc-pg{transition:opacity 2.5s ease} /* test link: the title fades out slowly into the next page */
+.sc .sc-stage.sc-steady .sc-pg{will-change:opacity;backface-visibility:hidden;transform:translateZ(0)} /* each page keeps its own layer, so nothing repaints (blinks) when a fade ends */
 .sc.sc-new{--display:'DeskSplash','Barlow Condensed','Arial Narrow',sans-serif} /* test link: the app's own copy of the title font */
 .sc.sc-new .sc-key.org{background:linear-gradient(180deg,rgba(255,214,64,.85),rgba(244,179,34,.85))} /* test link: a truly yellow middle key */
 .sc.sc-new{z-index:101} /* test link: above the black cover, so the scene can fade up out of it */
@@ -185,7 +187,7 @@
   }
   function show(i){
     const was=PAGES[cur];cur=wrap(i);t0=0;
-    if(TRY){const now=PAGES[cur],t=p=>p&&(p.title||p.end);stage().classList.toggle('sc-dis',!!(t(was)||t(now)));
+    if(TRY){const now=PAGES[cur],t=p=>p&&(p.title||p.end);stage().classList.toggle('sc-dis',!!(TRY2||t(was)||t(now)));stage().classList.toggle('sc-steady',TRY2);
       stage().classList.toggle('sc-slow',!!(was&&was.title&&!now.title));
       /* back to the title after a full cycle: it flies in again from the horizon */
       if(now.title&&was&&was!==now){const c=$m('.sc-title .sc-corner');if(c){c.classList.remove('sc-zoom');void c.offsetWidth;c.classList.add('sc-zoom');hold=performance.now()+3000;}}}
