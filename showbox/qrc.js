@@ -1,7 +1,7 @@
 /* Director's Desk · SHOW BOX · QRC client
    Q-SYS Remote Control over TCP 1710: JSON-RPC 2.0, each message ends with a null byte.
    One client per Core. For redundant Cores the bridge opens two and talks only to the Active one.
-   No dependencies: plain Node, runs on the NUC and in Termux on Android. Concept & design: Ovi Demetrian. */
+   No dependencies: plain Node, runs on the NUC and in Termux on Android. Design by Ovi Demetrian. */
 'use strict';
 const net = require('net');
 const { EventEmitter } = require('events');

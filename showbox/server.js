@@ -7,7 +7,7 @@
    Nobody gets in without a per-show join token from a QR code. The token decides the role, not the page.
 
    node server.js [--config show.json] [--www ../directors-desk] [--mock] [--new-show]
-   Concept & design: Ovi Demetrian · built with Claude */
+   Design by Ovi Demetrian · built with Claude */
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http'), https = require('https'), crypto = require('crypto');
 const { Bridge } = require('./bridge');
