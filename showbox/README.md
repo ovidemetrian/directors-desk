@@ -2,7 +2,7 @@
 
 One small, local-first box that runs the show network: it serves the **Desk** (tablet) and **Crew Radio** (phones) over HTTPS, relays crew messages, bridges the desk to the **Q-SYS Core**, and keeps the show log. No internet, no cloud, no AI needed at showtime.
 
-Concept & design: Ovi Demetrian · built with Claude
+Design by Ovi Demetrian · built with Claude
 
 ---
 
