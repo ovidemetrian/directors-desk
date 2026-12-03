@@ -22,7 +22,7 @@ A show box on an Intel NUC: it serves the app with no internet, relays every cal
 Designed by someone who has run video switchers, live audio mixing, PTZ cameras and streaming (RTMP, SRT, HLS). The interface reflects how a real crew works under pressure.
 
 ## Designer
-Ovi Demetrian, hardware-aware interface designer, Phoenix, Arizona. 20+ years of AV, smart-home and live-production systems; mobile UX/UI for music, home control and AI.
+Ovi Demetrian, hardware-aware UI/UX designer, Phoenix, Arizona. 20+ years of AV, smart-home and live-production systems; mobile UX/UI for music, home control and AI.
 
 ## Links
 - Live app: https://ovidemetrian.github.io/directors-desk/
