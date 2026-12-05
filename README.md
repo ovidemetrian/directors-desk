@@ -80,3 +80,6 @@ The **SHOW FLOW** button walks the whole day in order:
 5. **Check**: the pre-show tank plus a ready check to all crew.
 6. **Ready**: READY TO GO on the desk and every phone, only when steps 1–5 are done.
 7. **Live**: ARE YOU SURE?, then Go live. Standby warns the phones; GO fires the next row: its scene moves the room and every phone gets the call. After the last row, END OF SHOW puts SHOW COMPLETE on every phone and switches the crew to strike tasks; New show starts again with the rundown kept.
+
+## License
+© 2026 Ovidiu Demetrian (Ovi) / Media Content Delivery LLC. All rights reserved. See [LICENSE](LICENSE). No reuse, redistribution or AI training without written permission. Third-party files listed in LICENSE keep their own licenses.
