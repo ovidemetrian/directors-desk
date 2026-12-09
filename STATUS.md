@@ -23,11 +23,11 @@ Desk drives a Q-SYS Core in **Q-SYS Designer, Emulate mode**, through the show b
 1. Read-back: FIXED on the `?new` link (Dec 9), waiting for Ovi's "make it live". ✓ now comes only from the Core's answer via the show box. No box: "sent · not verified: no Core". Lights, camera, stream: "not verified: no gear link" (no box reads them yet). Core refuses: ✗ "at the Core". Live link keeps the old check until approved (flag `CORE_RB` in desk.js).
 
 ## Next after the milestone
-- Video (Dec 9, `?new` only): `video.js` adds a **Video** screen: switcher (PVW/PGM, CUT, AUTO, mix time, lower thirds, FTB human only), routing of 8 sources to 8 screens/outputs, playback clips, BACKSTAGE backgrounds as GFX, record + stream status. Gear-neutral action map (`VideoDesk.actions`); every key logs "sent · not verified: no video link". Next: pick the first switcher to link (ATEM, vMix, OBS or NDI) and add its adapter to the show box; Claude video tools after that.
+- Video (Dec 9, `?new` only): `video.js` adds a **Video** screen: switcher (PVW/PGM, CUT, AUTO, mix time, lower thirds, FTB human only), routing of 8 sources to 8 screens/outputs, playback clips, BACKSTAGE backgrounds as GFX, record + stream status. Gear-neutral action map (`VideoDesk.actions`); every key logs "sent · not verified: no video link". Next: pick the first switcher to link (ATEM, vMix, OBS or NDI) and add its connector to the show box; Claude video tools after that.
 - SOUND ✦ VIDEO ✦ LIGHTS (Dec 9, `?new` only, `dept.js`): three department keys + ALL under the header, each in Ovi's key colour (SOUND dark blue, VIDEO cherry red, LIGHTS orange-yellow), same colour on its panel. Scenes renamed ACTION: one GO moves sound, video (`VideoDesk.scenePatch`) and lights. First splash frame only: "Sound · Video · Lights · Action" coloured (SOUND blue, VIDEO red, LIGHTS amber, ACTION white); never on any other page. The "whole show on one desk" page is removed from the splash on `?new`. Later it becomes plain information text on the first page. Only on `?new`; live splash untouched.
 
 ## Rules that don't change
-- Vendor-neutral: the desk speaks its own actions (sound, video, lights); each brand is one adapter on the show box. Any brand can plug in, none is built in. No single-vendor code in the desk.
+- Vendor-neutral: the desk speaks its own actions (sound, video, lights); each brand is one connector on the show box, speaking that gear natively (no adapting, no converting). Any brand can connect, none is built in. No single-vendor code in the desk.
 - HUSH and Blackout: human only, never in the grammar.
 - Claude never suggests or predicts during a show. It verifies and settles the next step with the Director.
 - The show runs the same with or without AI. No internet needed at showtime.

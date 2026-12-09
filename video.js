@@ -5,7 +5,7 @@
    3 Playback   clips, lower thirds and BACKSTAGE backgrounds as sources
    4 Output     stream and record, remote feed in, health
    Every key becomes one action from the VIDEO action map below. Today no video gear is linked, so every action logs
-   "sent · not verified: no video link". When a switcher adapter (ATEM, vMix, OBS, NDI router…) joins the show box,
+   "sent · not verified: no video link". When a switcher connector (ATEM, vMix, OBS, NDI router…) joins the show box,
    only the box's read-back from that gear turns a line green. Same rule as audio. */
 (function(){
 if(!/[?&]new\b/.test(location.search))return;
@@ -48,7 +48,7 @@ const BG=[{id:'hall',name:'Hall A · blue'},{id:'warm',name:'Break · warm'},{id
 /* Default routing: the room sees program, the stage sees the slides, everything out takes program */
 const ROUTE0={projL:'pgm',projR:'pgm',wall:'pgm',conf:'slides',over:'pgm',enc:'pgm',rec:'pgm',meet:'pgm'};
 
-/* ---------- VIDEO action map: desk key → one gear-neutral action. The box adapter translates it for the switcher. ---------- */
+/* ---------- VIDEO action map: desk key → one gear-neutral action. The switcher connector on the show box speaks it to the gear natively. ---------- */
 const ACT={
   pvw:s=>({key:'pvw:'+s,title:'Preview → '+lab(s),own:'camera'}),
   pgm:s=>({key:'pgm:'+s,title:'Program → '+lab(s),own:'camera'}),
@@ -73,7 +73,7 @@ function send(a,patch){
   const d=desk();
   if(!owns(a.own)){d.toast&&d.toast('Video',(d.role?d.role():'Your role')+' doesn’t own '+(a.own==='stream'?'the stream':'the cameras')+'. Call the Director.');return false;}
   Object.assign(V,patch);
-  /* gear link: none yet. The box adapter will answer here with its read-back; until then the line says so plainly. */
+  /* gear link: none yet. The switcher connector will answer here with its read-back; until then the line says so plainly. */
   const linked=window.ShowBox&&ShowBox.live()&&ShowBox.video;
   if(d.write)d.write({vid:JSON.parse(JSON.stringify(V))},'DIR',a.title+(linked?'':' · sent · not verified: no video link'));
   else render();
