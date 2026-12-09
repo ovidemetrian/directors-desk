@@ -92,11 +92,11 @@
 .sc .sc-clap .sc-scr{position:absolute;left:5.5%;top:35.5%;width:87.5%;height:56%;transform:rotate(-1.2deg);opacity:.92;filter:drop-shadow(0 0 6px rgba(143,233,255,.35))}
 @keyframes scClap{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translateX(-50%)}}
 .sc .sc-ddl{position:absolute;left:0;right:0;bottom:17%;margin:0 auto;width:820px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;transition:opacity .3s;pointer-events:none}
-.sc .sc-ddl .k{display:flex;align-items:center;justify-content:center;height:84px;border-radius:8px;color:#fff;font-family:var(--display);font-weight:600;font-size:40px;letter-spacing:.16em;border:1px solid}
-.sc .sc-ddl .r{background:rgba(116,9,28,.66);border-color:#ff3b5c}
-.sc .sc-ddl .y{background:rgba(217,122,6,.56);border-color:#ffd24a}
-.sc .sc-ddl .b{background:rgba(13,42,120,.68);border-color:#5b8cff}
-.sc .sc-ddl .g{grid-column:1/-1;justify-self:center;width:62%;letter-spacing:.32em;background:rgba(15,107,58,.62);border-color:#3dff8a}
+.sc .sc-ddl .k{display:flex;align-items:center;justify-content:center;height:84px;border-radius:8px;color:#fff;font-family:var(--display);font-weight:600;font-size:40px;letter-spacing:.16em;border:var(--px,3px) solid}
+.sc .sc-ddl .r{background:rgba(116,9,28,.66);border-color:#ff2a4a}
+.sc .sc-ddl .y{background:rgba(217,122,6,.56);border-color:#ffe14d}
+.sc .sc-ddl .b{background:rgba(13,42,120,.68);border-color:#4d8dff}
+.sc .sc-ddl .g{grid-column:1/-1;justify-self:center;width:62%;letter-spacing:.32em;background:rgba(15,107,58,.62);border-color:#2bff7a}
 .sc .sc-pg:not(.on) .sc-ddl{opacity:0!important}
 .sc.sc-clean{cursor:pointer}
 .sc.sc-clean .sc-dots,.sc.sc-clean .sc-keys,.sc.sc-clean #scBar{display:none!important}
@@ -172,7 +172,7 @@
     document.body.append(sc);fit();show(0);raf=requestAnimationFrame(tick);setTimeout(()=>{try{$m('#scNext').focus();}catch(_){}},60);};
   const $m=s=>sc.querySelector(s);
   const stage=()=>sc.querySelector('.sc-stage');
-  function fit(){const s=Math.min(innerWidth*.84/W,innerHeight*.93/H);stage().style.transform='scale('+s+')';
+  function fit(){const s=Math.min(innerWidth*.84/W,innerHeight*.93/H);stage().style.transform='scale('+s+')';stage().style.setProperty('--px',(1/s).toFixed(3)+'px'); /* one real screen pixel inside the scaled stage */
     HZ=Math.round(innerHeight/2);const hz=sc.querySelector('.hz');if(hz)hz.style.top=HZ+'px';
     DPR=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*DPR;cv.height=innerHeight*DPR;}
   addEventListener('resize',fit);
