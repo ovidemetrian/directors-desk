@@ -1,4 +1,6 @@
-# Director's Desk · The Standard Connector
+# EPIC LINK · The Standard Connector
+
+The open standard behind Director's Desk, free for everybody to build to
 
 One open standard for every brand. Any maker, big or small, connects to the Desk the same way and is equal at the control level
 
@@ -47,6 +49,10 @@ The show runs local first: the show box runs it with no internet at all. When th
 ## AI on the Desk
 
 Built with Claude. The AI works through the same connectors as everyone else and is held to the same rules: it reads the declared capabilities, carries out the Director's cues, and confirms every move with the gear's own read-back. It never predicts, never suggests during a show, and never touches the human keys. The show runs the same with or without AI
+
+## Ready for EPIC LINK
+
+A maker whose connector follows the five rules can say its gear is EPIC LINK ready. Nothing to buy, nothing to license
 
 ## Status
 
