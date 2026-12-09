@@ -42,6 +42,16 @@ HUSH, Blackout and Fade to black belong to people. No connector, no brand and no
 - Capabilities are declared, not assumed
 - A connector can be swapped for another brand without changing the Desk, the crew screens or the show
 
+## Every scale
+
+The same connector works from a living room to a factory floor, a convention hall, a large venue or a stadium. A home has a few devices, a stadium has thousands. The rules do not change with the size, only the number of connectors
+
+## Makers bring their own connector
+
+Each manufacturer builds and maintains the connector for its own gear, to this standard. It is their responsibility, not the Desk's. The Desk never writes adapters or workarounds for anyone's equipment
+
+The Desk publishes the standard and keeps it the same for everybody. A maker who follows it is in
+
 ## Worldwide connectivity
 
 The show runs local first: the show box runs it with no internet at all. When the show spans cities, the same connectors link sites across the world, so a director in Phoenix can run a camera in Bucharest or a light rig in London, with the same keys, the same rules and the same proof
@@ -56,7 +66,7 @@ A maker whose connector follows the five rules can say its gear is EPIC LINK rea
 
 ## Status
 
-The standard is written. The first connector built is Q-SYS (sound), tested against a simulated Core. Video and lighting connectors come next, to the same five rules
+The standard is written and open. Connectors come from the makers, to the same five rules
 
 ---
 
