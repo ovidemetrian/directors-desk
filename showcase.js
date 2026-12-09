@@ -30,7 +30,8 @@
     {k:'',end:true,t:''}
   ];
   if(DEPTS){const i=PAGES.findIndex(p=>p.cover);if(i>=0)PAGES.splice(i,1);} /* ?new: the 'whole show on one desk' page is gone; the entrance carries SOUND ✦ VIDEO ✦ LIGHTS */
-  if(NEW)PAGES.unshift({k:'',title:true,t:''}); /* the title page opens the story and closes it */
+  if(NEW)PAGES.unshift({k:'',title:true,t:''});
+  if(DEPTS)PAGES.splice(1); /* ?new: one clean entrance, nothing after it */ /* the title page opens the story and closes it */
   /* test link: the splash font lives inside the app (splash-font.css), asked for before anything moves */
   let fontIn=Promise.resolve();
   if(NEW){const l=document.createElement('link');l.rel='stylesheet';l.href='splash-font.css';
@@ -94,6 +95,9 @@
 .sc .sc-ddl .b{background:linear-gradient(180deg,#1a3f9e,#0d2a78)}
 .sc .sc-ddl .g{grid-column:1/-1;justify-self:center;width:62%;height:116px;font-size:52px;letter-spacing:.3em;background:linear-gradient(180deg,#22a35a,#0f6b3a);box-shadow:0 9px 0 rgba(0,0,0,.6),0 0 34px rgba(46,204,113,.45),inset 0 2px 0 rgba(255,255,255,.3),inset 0 -3px 0 rgba(0,0,0,.25)}
 .sc .sc-pg:not(.on) .sc-ddl{opacity:0!important}
+.sc.sc-clean .sc-dots,.sc.sc-clean .sc-keys,.sc.sc-clean #scBar{display:none!important}
+.sc .sc-ddl button.k{border:0;cursor:pointer;pointer-events:auto}
+.sc .sc-ddl button.k:active{transform:translateY(6px);box-shadow:0 3px 0 rgba(0,0,0,.6),0 0 40px rgba(46,204,113,.6)}
 .sc .sc-end .sc-kick{display:none}
 .sc .sc-sub{font-size:46px;line-height:1.3;color:#f4b322;margin:0}
 .sc .sc-end .sc-sub{font-size:44px;max-width:860px}
@@ -141,7 +145,7 @@
   const esc=s=>s;
   const pageHTML=(p,i)=>{
     let h=`<section class="sc-pg${p.cover?' sc-cover':''}${p.end||p.title?' sc-end':''}${p.title?' sc-title':''}${p.items?' sc-list':''}" data-i="${i}" aria-hidden="true">`+(p.cover?'<p class="sc-mark">Director\'s Desk</p>':(p.title?'<p class="sc-mark sc-corner"><span>Director</span><span>Desk</span></p>':p.end?'<p class="sc-mark sc-corner"><span>'+(TRY?'Director':'Director\'s')+'</span><span>Desk</span></p>':'<p class="sc-mark sc-corner sc-tag">An EPIC show run by an EPIC/OS</p>')+'<p class="sc-kick">'+esc(p.k)+'</p>')+(p.t?`<h2>${p.t}</h2>`:'');
-    if(p.title&&DEPTS)h+='<div class="sc-ddl" aria-hidden="true"><span class="k r">SOUND</span><span class="k y">LIGHT</span><span class="k b">CAMERA</span><span class="k g">ACTION</span></div>'; /* first splash only: four keys */
+    if(p.title&&DEPTS)h+='<div class="sc-ddl"><span class="k r">SOUND</span><span class="k y">LIGHT</span><span class="k b">CAMERA</span><button type="button" class="k g" id="scAction">ACTION</button></div>'; /* the clean entrance: ACTION opens the desk */
     if(p.s)h+=`<p class="sc-sub">${p.s}</p>`;
     if(p.items)h+='<ul>'+p.items.map(([b,s])=>`<li><b>${b}</b><span>${s}</span></li>`).join('')+'</ul>';
     if(p.end)h+='<p class="sc-credit">Design by Ovi Demetrian</p>';
@@ -217,6 +221,7 @@
     if(then==='demo'){const b=open?document.getElementById('introPlay'):document.getElementById('demoBtn');if(b)b.click();}
     else if(open){const s=document.getElementById('introSkip');if(s)s.click();}
   }
+  if(DEPTS){sc.classList.add('sc-clean');$m('#scAction').onclick=()=>close('desk');}
   $m('#scBack').onclick=()=>show(cur-1);
   $m('#scNext').onclick=()=>PAGES[cur].end?close('desk'):show(cur+1);
   $m('#scMid').onclick=()=>{if(PAGES[cur].end)return close('demo');playing=!playing;t0=0;show(cur);};
