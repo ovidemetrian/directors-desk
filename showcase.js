@@ -92,11 +92,14 @@
 .sc .sc-clap .sc-scr{position:absolute;left:5.5%;top:35.5%;width:87.5%;height:56%;transform:rotate(-1.2deg);opacity:.92;filter:drop-shadow(0 0 6px rgba(143,233,255,.35))}
 @keyframes scClap{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translateX(-50%)}}
 .sc .sc-ddl{position:absolute;left:0;right:0;bottom:17%;margin:0 auto;width:820px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;transition:opacity .3s;pointer-events:none}
-.sc .sc-ddl .k{display:flex;align-items:center;justify-content:center;height:84px;border-radius:8px;color:#fff;font-family:var(--display);font-weight:600;font-size:40px;letter-spacing:.16em;border:var(--px,3px) solid}
-.sc .sc-ddl .r{background:rgba(116,9,28,.66);border-color:#ff2a4a}
-.sc .sc-ddl .y{background:rgba(217,122,6,.56);border-color:#ffe14d}
-.sc .sc-ddl .b{background:rgba(13,42,120,.68);border-color:#4d8dff}
-.sc .sc-ddl .g{grid-column:1/-1;justify-self:center;width:62%;letter-spacing:.32em;background:rgba(15,107,58,.62);border-color:#2bff7a}
+.sc .sc-ddl .k{--c:#fff;display:flex;align-items:center;justify-content:center;height:84px;border-radius:8px;color:#fff;font-family:var(--display);font-weight:600;font-size:40px;letter-spacing:.16em;
+  border:var(--px,3px) solid var(--c);
+  box-shadow:0 0 calc(var(--px,3px)*3) var(--c),0 0 calc(var(--px,3px)*12) color-mix(in srgb,var(--c) 45%,transparent),inset 0 0 calc(var(--px,3px)*8) color-mix(in srgb,var(--c) 30%,transparent);
+  text-shadow:0 0 calc(var(--px,3px)*6) color-mix(in srgb,var(--c) 70%,transparent)}
+.sc .sc-ddl .r{--c:#ff1f45;background:rgba(70,4,16,.62)}
+.sc .sc-ddl .y{--c:#ffe600;background:rgba(80,46,0,.55)}
+.sc .sc-ddl .b{--c:#2f8cff;background:rgba(6,22,70,.66)}
+.sc .sc-ddl .g{--c:#00ff6a;grid-column:1/-1;justify-self:center;width:62%;letter-spacing:.32em;background:rgba(4,50,26,.62)}
 .sc .sc-pg:not(.on) .sc-ddl{opacity:0!important}
 .sc.sc-clean{cursor:pointer}
 .sc.sc-clean .sc-dots,.sc.sc-clean .sc-keys,.sc.sc-clean #scBar{display:none!important}
