@@ -46,13 +46,23 @@ HUSH, Blackout and Fade to black belong to people. No connector, no brand and no
 
 The connector carries control and proof, never the picture or the sound itself. No codec inside, no format to license, no royalty to pay. Whatever travels through the gear, HD or 4K, compressed or not, stays between the gear. The connector only says what to do and confirms it was done
 
+## Bridges: until a maker connects
+
+Good gear sometimes arrives before its maker has a connector. For those, a separate Bridges section holds known solutions: how one brand's gear can work with another through what it already offers, until the maker brings a real connector
+
+- A bridge lives outside the core and is labelled as a bridge on every screen, never passed off as native
+- It is held to the same five rules: introduce itself, take the Desk's words, read back from the gear, report health, respect the human keys
+- What a bridge cannot read back is shown as "sent · not verified", never as a green ✓
+- Anyone can propose a bridge: an integrator, a crew, a user. The maker's own connector always replaces it
+- A bridge is a way across, not a place to stay
+
 ## Every scale
 
 The same connector works from a living room to a factory floor, a convention hall, a large venue or a stadium. A home has a few devices, a stadium has thousands. The rules do not change with the size, only the number of connectors
 
 ## Makers bring their own connector
 
-Each manufacturer builds and maintains the connector for its own gear, to this standard. It is their responsibility, not the Desk's. The Desk never writes adapters or workarounds for anyone's equipment
+Each manufacturer builds and maintains the connector for its own gear, to this standard. It is their responsibility, not the Desk's. The Desk's core never carries adapters or workarounds for anyone's equipment
 
 The Desk publishes the standard and keeps it the same for everybody. A maker who follows it is in
 
