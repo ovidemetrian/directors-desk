@@ -66,7 +66,7 @@ $('#show').value=SHOW;
 /* writes: optimistic locally, then serialized to the shared doc */
 let wq=Promise.resolve(), lastMirror=null;
 /* ?new test link: Claude's ✓ comes only from the Core's own answer (STATUS bug 1). Live link keeps the old desk-state check until Ovi says make it live. */
-const CORE_RB=/[?&]new\b/.test(location.search);
+const CORE_RB=true /* live since Dec 9 (was the ?new test link) */;
 function merge(t,p){for(const k of Object.keys(p)){const v=p[k];if(v&&typeof v==='object'&&!Array.isArray(v)&&t[k]&&typeof t[k]==='object')merge(t[k],v);else t[k]=v;}}
 function write(patch,src,what){
   if(!canWrite){toast('Read only','Ask the owner for edit access to operate the desk.');return Promise.resolve(false);}
@@ -95,7 +95,7 @@ if(bc)bc.onmessage=ev=>{const m=ev.data||{};if(docRef||m.show!==SHOW)return;
   else if(m.t==='state'&&!bcSynced&&m.S&&m.S.ch){S=Object.assign(freshState(),m.S);bcSynced=true;render();addLog('DIR','In step with the other screens',myRole);}};
 setTimeout(()=>{if(!docRef)bcSend({t:'hello',show:SHOW});},1200);
 const SCREENS={all:'Whole desk',audio:'Audio',picture:'Picture',calls:'Calls & Claude',lights:'Lighting',rooms:'Rooms'};
-if(/[?&]new\b/.test(location.search))SCREENS.video='Video'; // video.js, test link only
+if(true /* live since Dec 9 (was the ?new test link) */)SCREENS.video='Video'; // video.js, test link only
 let consoleCss=null;
 function setScreen(v,announce){
   if(!SCREENS[v])v='all';

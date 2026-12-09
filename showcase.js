@@ -4,7 +4,7 @@
 (function(){
   let seen=false;try{seen=sessionStorage.getItem('desk.showcase')==='1';}catch(_){}
   const NEW=true; /* the new opening is live (tested on the ?new link first) */
-  const DEPTS=/[?&]new\b/.test(location.search); /* SOUND ✦ VIDEO ✦ LIGHTS · ACTION under the title: ?new link only */
+  const DEPTS=true /* live since Dec 9 (was the ?new test link) */; /* SOUND ✦ VIDEO ✦ LIGHTS · ACTION under the title: ?new link only */
   const TRY=true; /* dissolves and the matching last frame: approved on the ?new link, now live */
   const TRY2=true; /* every page change dissolves, layers held steady: live from v82 */
   const force=NEW||/[?&]story\b/.test(location.search);

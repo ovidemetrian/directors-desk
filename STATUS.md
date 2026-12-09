@@ -4,7 +4,7 @@ Read this first. Update it with every change. Keep it under one screen.
 
 **Last updated:** 2026-12-09
 **Live:** https://ovidemetrian.github.io/directors-desk/
-**Version:** cache `desk-v98` (sw.js)
+**Version:** cache `desk-v99` (sw.js)
 
 ## Where it stands
 - **Desk** (`index.html`, tablet 10"+ / PC): working simulation. No real gear connected yet.
@@ -20,11 +20,11 @@ Read this first. Update it with every change. Keep it under one screen.
 Desk drives a Q-SYS Core in **Q-SYS Designer, Emulate mode**, through the show box.
 
 ## Open bugs
-1. Read-back: FIXED on the `?new` link (Dec 9), waiting for Ovi's "make it live". ✓ now comes only from the Core's answer via the show box. No box: "sent · not verified: no Core". Lights, camera, stream: "not verified: no gear link" (no box reads them yet). Core refuses: ✗ "at the Core". Live link keeps the old check until approved (flag `CORE_RB` in desk.js).
+1. Read-back: FIXED and LIVE (Dec 9). ✓ now comes only from the Core's answer via the show box. No box: "sent · not verified: no Core". Lights, camera, stream: "not verified: no gear link" (no box reads them yet). Core refuses: ✗ "at the Core". Live link keeps the old check until approved (flag `CORE_RB` in desk.js).
 
 ## Next after the milestone
-- Video (Dec 9, `?new` only): `video.js` adds a **Video** screen: switcher (PVW/PGM, CUT, AUTO, mix time, lower thirds, FTB human only), routing of 8 sources to 8 screens/outputs, playback clips, BACKSTAGE backgrounds as GFX, record + stream status. Gear-neutral action map (`VideoDesk.actions`); every key logs "sent · not verified: no video link". Next: pick the first switcher to link (ATEM, vMix, OBS or NDI) and add its connector to the show box; Claude video tools after that.
-- SOUND ✦ VIDEO ✦ LIGHTS (Dec 9, `?new` only, `dept.js`): three department keys + ALL under the header, each in Ovi's key colour (SOUND dark blue, VIDEO cherry red, LIGHTS orange-yellow), same colour on its panel. Scenes renamed ACTION: one GO moves sound, video (`VideoDesk.scenePatch`) and lights. First splash frame only: four raised keys, SOUND (red) · LIGHT (yellow) · CAMERA (blue) on one row, ACTION (green) underneath. On `?new` the splash is ONE clean entrance: no story pages, no Back/Pause/Next, no dots; clapperboard (clapper.webp, keyed from Ovi's image) above the title; SOUND/LIGHT/CAMERA/ACTION are flat semi-transparent labels, not keys; tap anywhere or 8 s on screen opens the desk. The "whole show on one desk" page is removed from the splash on `?new`. Later it becomes plain information text on the first page. Only on `?new`; live splash untouched.
+- Video (Dec 9, live): `video.js` adds a **Video** screen: switcher (PVW/PGM, CUT, AUTO, mix time, lower thirds, FTB human only), routing of 8 sources to 8 screens/outputs, playback clips, BACKSTAGE backgrounds as GFX, record + stream status. Gear-neutral action map (`VideoDesk.actions`); every key logs "sent · not verified: no video link". Next: pick the first switcher to link (ATEM, vMix, OBS or NDI) and add its connector to the show box; Claude video tools after that.
+- SOUND ✦ VIDEO ✦ LIGHTS (Dec 9, live, `dept.js`): three department keys + ALL under the header, each in Ovi's key colour (SOUND dark blue, VIDEO cherry red, LIGHTS orange-yellow), same colour on its panel. Scenes renamed ACTION: one GO moves sound, video (`VideoDesk.scenePatch`) and lights. First splash frame only: four raised keys, SOUND (red) · LIGHT (yellow) · CAMERA (blue) on one row, ACTION (green) underneath. The splash is ONE clean entrance: no story pages, no Back/Pause/Next, no dots; clapperboard (clapper.webp, keyed from Ovi's image) above the title; SOUND/LIGHT/CAMERA/ACTION are flat semi-transparent labels, not keys; tap anywhere or 8 s on screen opens the desk. The "whole show on one desk" page is removed from the splash on `?new`. Later it becomes plain information text on the first page. 
 
 ## Rules that don't change
 - Vendor-neutral: the desk speaks its own actions (sound, video, lights); each brand is one connector on the show box, speaking that gear natively (no adapting, no converting). Any brand can connect, none is built in. No single-vendor code in the desk. The open standard is EPIC LINK (CONNECTORS.md).
@@ -36,3 +36,5 @@ Desk drives a Q-SYS Core in **Q-SYS Designer, Emulate mode**, through the show b
 ## How we work (to save tokens)
 - One task per chat. Batch all fixes, one push.
 - Read STATUS.md, then only the files the task touches.
+
+- Dec 9: Ovi said "just make it work": everything from the `?new` link is now live on the plain link.

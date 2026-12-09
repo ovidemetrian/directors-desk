@@ -8,7 +8,7 @@
    "sent · not verified: no video link". When a switcher connector (ATEM, vMix, OBS, NDI router…) joins the show box,
    only the box's read-back from that gear turns a line green. Same rule as audio. */
 (function(){
-if(!/[?&]new\b/.test(location.search))return;
+if(!true /* live since Dec 9 (was the ?new test link) */)return;
 const desk=()=>window.deskAPI||{};
 const $=s=>document.querySelector(s);
 

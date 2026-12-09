@@ -3,7 +3,7 @@
    its key, its panel, its tag. The scene keys become ACTION: one GO moves sound, video and lights together.
    Colours are Ovi's key set: SOUND dark blue, VIDEO cherry red, LIGHTS orange-to-yellow. */
 (function(){
-if(!/[?&]new\b/.test(location.search))return;
+if(!true /* live since Dec 9 (was the ?new test link) */)return;
 const $=s=>document.querySelector(s);
 const DEPT=[
   {id:'audio',k:'SOUND',key:'linear-gradient(180deg,#1a3f9e,#0d2a78)',ink:'#6f97ff',panel:'#strips'},
