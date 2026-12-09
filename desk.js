@@ -64,14 +64,16 @@ if(!SHOWS[SHOW])SHOW='hall-a';
 $('#show').value=SHOW;
 
 /* writes: optimistic locally, then serialized to the shared doc */
-let wq=Promise.resolve();
+let wq=Promise.resolve(), lastMirror=null;
+/* ?new test link: Claude's ✓ comes only from the Core's own answer (STATUS bug 1). Live link keeps the old desk-state check until Ovi says make it live. */
+const CORE_RB=/[?&]new\b/.test(location.search);
 function merge(t,p){for(const k of Object.keys(p)){const v=p[k];if(v&&typeof v==='object'&&!Array.isArray(v)&&t[k]&&typeof t[k]==='object')merge(t[k],v);else t[k]=v;}}
 function write(patch,src,what){
   if(!canWrite){toast('Read only','Ask the owner for edit access to operate the desk.');return Promise.resolve(false);}
   const prevW=(src==='DIR'&&!watchMute&&(S.ai||'on')==='watch')?JSON.parse(JSON.stringify(S)):null;
   const change={src,what,by:myId,role:myRole,at:Date.now()};
   merge(S,patch); S.change=change; render();
-  try{if(window.ShowBox&&!demoOn)ShowBox.mirror(patch,change);}catch(_){} // show box → Q-SYS (no-op when not on a box)
+  lastMirror=null;try{if(window.ShowBox&&!demoOn)lastMirror=ShowBox.mirror(patch,change)||null;}catch(_){} // show box → Q-SYS (no-op when not on a box); its promise carries the Core's own read-back
   if(prevW){try{watchCheck(prevW,patch);}catch(_){}}
   if(!docRef){addLog(src,what,myRole);bcSend({t:'patch',show:SHOW,patch,change});return Promise.resolve(true);}
   const full=Object.assign({},patch,{change});
@@ -339,7 +341,7 @@ function list(items,empty){const u=el('ul');if(!items.length){u.append(el('li','
 function lastAiBlock(){const d=el('div','lastai');
   if(!lastAI){d.textContent='Claude has not touched anything yet.';return d;}
   d.append(el('b','',lastAI.what)); d.append(el('span','',' · '+new Date(lastAI.at).toLocaleTimeString([], {hour12:false})));
-  if(lastAI.verified!==null){const v=el('div',lastAI.verified?'ok':'bad',(lastAI.verified?'✓ ':'✗ ')+(lastAI.msg||''));d.append(v);} return d;}
+  if(lastAI.done){const k=lastAI.verified===null?'open':lastAI.verified?'ok':'bad';d.append(el('div',k,(k==='open'?'○ ':k==='ok'?'✓ ':'✗ ')+(lastAI.msg||'')));} return d;}
 function aiLine(){const m=aiMode();
   return m==='off'?'AI is OFF. This check is plain desk logic. No AI is involved.':m==='watch'?'AI is on WATCH. It flags what looks wrong and never acts.':'AI is ON. Claude can act on cues. You can still do everything by hand, and you are faster.';}
 function showCard(kind,title){cardKind=kind;const c=$('#aiCard');c.className='card2 '+kind;$('#aiCardTitle').textContent=title;const b=$('#aiCardBody');b.innerHTML='';c.hidden=false;return b;}
@@ -733,14 +735,35 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const lxMatch=(rb,want)=>{const {lv}=lxLevels(rb);return !rb.blackout&&SUBS.every(x=>lv[x.id]===want[x.id]);};
 function guardHush(){if(S.hush)throw new Error('HUSH is engaged by the crew. Audio is locked until a human releases it.');}
 async function claudeWrite(patch,what){
-  lastAI={what,at:Date.now(),verified:null}; aiTouch(patch);
-  if(fault&&Math.random()<0.25){addLog('CLAUDE',what+' (sent)',myRole,'Claude');return false;} // dropped on the wire
-  return write(patch,'CLAUDE',what);
+  lastAI={what,at:Date.now(),verified:null,done:false}; aiTouch(patch);
+  if(fault&&Math.random()<0.25){addLog('CLAUDE',what+' (sent)',myRole,'Claude');lastAI.core=null;return false;} // dropped on the wire
+  const w=write(patch,'CLAUDE',what); lastAI.core=lastMirror; return w;
+}
+/* The Core's verdict on Claude's last write. Only the show box's read-back from the Core counts, never the desk's own state.
+   ok: every Q-SYS action read back ✓ · fail: the Core refused or read back something else · none: no Core to ask */
+async function coreVerdict(){
+  if(!(window.ShowBox&&ShowBox.live()))return {s:'none',why:'no show box'};
+  const p=lastAI&&lastAI.core; if(!p)return {s:'none',why:'no Q-SYS action'};
+  const rs=await Promise.race([p,wait(5000).then(()=>'late')]);
+  if(rs==='late')return {s:'fail',line:'Core did not answer within 5 s'};
+  const real=(rs||[]).filter(r=>r&&r.kind!=='skip'); if(!real.length)return {s:'none',why:'no Q-SYS action'};
+  const bad=real.find(r=>!r.ok); return bad?{s:'fail',line:bad.line}:{s:'ok'};
+}
+/* deskOk: the desk's own state matches what was asked. core: coreVerdict() or null for gear the box does not read (lights, camera, stream).
+   Returns true (Core confirmed all), false (something did not take) or null (sent, not verified). */
+function settle(deskOk,core,partial){
+  if(!CORE_RB)return {v:deskOk,note:''};
+  if(!deskOk)return {v:false,note:''};
+  if(core&&core.s==='fail')return {v:false,atCore:true,note:' · '+core.line.replace(/^.*?· (read back|Core refused|no Active Core|refused)/,'$1')};
+  if(core&&core.s==='ok')return partial?{v:null,note:' · audio read back ✓ from the Core · '+partial+' not verified: no gear link'}:{v:true,note:' from the Core'};
+  return {v:null,note:core?' · not verified: no Core':' · not verified: no gear link'};
 }
 /* A newer light or scene cue that lands before this one's fade ends replaces it. That is the director moving on, not a fault:
    log it plainly and leave the newer cue's own read-back alone. */
 async function superseded(label,myAt){if(S.lx&&S.lx.at!==myAt){await write({},'CORE',label+' replaced by a newer cue before its fade finished (now '+(S.preset&&PRESETS[S.preset]?PRESETS[S.preset].label:lxName())+') · not a fault');return true;}return false;}
-async function verifyLog(ok,okMsg,badMsg){if(lastAI&&lastAI.verified===null){lastAI.verified=ok;lastAI.msg=ok?okMsg:badMsg;badge(a=>a.cls(ok?'okp':'badp',1400));}await write({},ok?'CORE':'FAIL',ok?okMsg:badMsg);}
+async function verifyLog(ok,okMsg,badMsg,openMsg){const m=ok===null?openMsg:ok?okMsg:badMsg;
+  if(lastAI&&!lastAI.done){lastAI.done=true;lastAI.verified=ok;lastAI.msg=m;badge(a=>a.cls(ok===null?'flag':ok?'okp':'badp',1400));}
+  await write({},ok===null?'CLAUDE':ok?'CORE':'FAIL',m);}
 const chIds=CH.map(c=>c.id);
 const tools=[
   {name:'read_room',description:'Returns the live shared read-back of every channel (level_db, muted), camera, stream, scene and whether HUSH is engaged.',async execute(){guardAI();await readback();return snapshot();}},
@@ -754,9 +777,10 @@ const tools=[
       const desc=Object.keys(want).map(k=>k==='level'?fmt(want[k]):(want[k]?'mute':'live')).join(', ');
       await claudeWrite({ch:{[id]:want},preset:null},chName(id)+' → '+desc);
       const rb=await readback(); const cur=rb.ch[id];
-      const ok=Object.keys(want).every(k=>cur[k]===want[k]);
-      await verifyLog(ok,chName(id)+' read back ✓',chName(id)+' did not take ✗ (read back '+fmt(cur.level)+(cur.mute?', mute':', live')+')');
-      return {channel:id,sent:want,readback:{level_db:cur.level,muted:cur.mute},verified:ok};}},
+      const deskOk=Object.keys(want).every(k=>cur[k]===want[k]);
+      const r=settle(deskOk,CORE_RB?await coreVerdict():null);
+      await verifyLog(r.v,chName(id)+' read back ✓'+r.note,chName(id)+' did not take ✗'+(r.atCore?' at the Core':' (desk shows '+fmt(cur.level)+(cur.mute?', mute':', live')+')')+r.note,chName(id)+' sent'+r.note);
+      return {channel:id,sent:want,readback:{level_db:cur.level,muted:cur.mute},verified:r.v,note:r.note.replace(/^ · /,'')};}},
   {name:'recall_scene',description:'Recall a linked scene: audio, camera and its light cue in one GO. walkin, presentation, qa (presenter live, audience mics armed but muted, camera on audience, house lights up so the audience is on camera), brk (break). Waits for the light fade, then returns read-back and verified.',
     inputSchema:{type:'object',properties:{scene:{type:'string',enum:Object.keys(PRESETS)}},required:['scene']},
     async execute(i){guardAI();guardOwn('scene');guardHush();guardBlackout();const k=String(i.scene);const p=PRESETS[k];if(!p)throw new Error('Unknown scene '+k);
@@ -766,32 +790,33 @@ const tools=[
       if(await superseded(p.label,myAt))return {scene:k,readback:snapshot(),verified:null,superseded:true};
       const rb=await readback();
       const okA=Object.entries(p.ch).every(([id,[lv,mu]])=>rb.ch[id].level===lv&&rb.ch[id].mute===mu)&&rb.cam===p.cam;
-      const okL=lxMatch(rb,LX[k].lv); const ok=okA&&okL;
-      await verifyLog(ok,p.label+' read back ✓ audio · camera · lights (fade complete)',p.label+' did not take ✗ ('+(!okA?'audio/camera':'')+(!okA&&!okL?' and ':'')+(!okL?'lights':'')+')');
-      return {scene:k,readback:snapshot(),verified:ok};}},
+      const okL=lxMatch(rb,LX[k].lv);
+      const r=settle(okA&&okL,CORE_RB?await coreVerdict():null,'camera, lights');
+      await verifyLog(r.v,p.label+' read back ✓ audio · camera · lights (fade complete)'+r.note,p.label+' did not take ✗'+(r.atCore?' at the Core':' ('+(!okA?'audio/camera':'')+(!okA&&!okL?' and ':'')+(!okL?'lights':'')+')')+r.note,p.label+' sent'+r.note);
+      return {scene:k,readback:snapshot(),verified:r.v,note:r.note.replace(/^ · /,'')};}},
   {name:'set_lights',description:'Lighting only. Fire a light cue by look (walkin, presentation, qa, brk) with its fade, or snap one submaster (sub: house, wash, key, cyc) to level 0-100 %. Waits for the fade, then returns the output read-back and verified. Blackout is human-only and not available here.',
     inputSchema:{type:'object',properties:{look:{type:'string',enum:LX_ORDER},sub:{type:'string',enum:SUBS.map(x=>x.id)},level:{type:'number'}}},
     async execute(i){guardAI();guardOwn('lights');guardBlackout();
       if(i.look!==undefined){const k=String(i.look);const L=LX[k];if(!L)throw new Error('Unknown look '+k);
         await claudeWrite(Object.assign(lxPatch(k),{preset:null}),'LX '+L.n+' '+L.label+' · '+L.fade+' s fade');const myAt=S.lx&&S.lx.at;
-        await wait(Math.min(6,L.fade)*1000+150);if(await superseded('LX '+L.n,myAt))return {look:k,readback:snapshot().lights,verified:null,superseded:true};const rb=await readback();const ok=lxMatch(rb,L.lv);
-        await verifyLog(ok,'LX '+L.n+' read back ✓ fade complete','LX '+L.n+' did not take ✗');
-        return {look:k,readback:snapshot().lights,verified:ok};}
+        await wait(Math.min(6,L.fade)*1000+150);if(await superseded('LX '+L.n,myAt))return {look:k,readback:snapshot().lights,verified:null,superseded:true};const rb=await readback();const r=settle(lxMatch(rb,L.lv),null);
+        await verifyLog(r.v,'LX '+L.n+' read back ✓ fade complete','LX '+L.n+' did not take ✗','LX '+L.n+' sent'+r.note);
+        return {look:k,readback:snapshot().lights,verified:r.v,note:r.note.replace(/^ · /,'')};}
       if(i.sub!==undefined){const id=String(i.sub);const x=SUBS.find(s=>s.id===id);if(!x)throw new Error('Unknown sub '+id);if(i.level===undefined)throw new Error('Give a level 0-100');
         const v=clamp(Math.round(Number(i.level)),0,100);await claudeWrite(Object.assign(lxSubPatch(id,v),{preset:null}),x.name+' → '+v+'%');
-        const rb=await readback();const got=lxLevels(rb).lv[id];const ok=!rb.blackout&&got===v;
-        await verifyLog(ok,x.name+' read back ✓ '+got+'%',x.name+' did not take ✗ (read back '+got+'%)');
-        return {sub:id,sent:v,readback:got,verified:ok};}
+        const rb=await readback();const got=lxLevels(rb).lv[id];const r=settle(!rb.blackout&&got===v,null);
+        await verifyLog(r.v,x.name+' read back ✓ '+got+'%',x.name+' did not take ✗ (desk shows '+got+'%)',x.name+' '+v+'% sent'+r.note);
+        return {sub:id,sent:v,readback:got,verified:r.v,note:r.note.replace(/^ · /,'')};}
       throw new Error('Give a look, or a sub with a level.');}},
   {name:'set_camera',description:'Move the PTZ camera to a preset: wide, presenter or audience. Returns read-back and verified.',
     inputSchema:{type:'object',properties:{shot:{type:'string',enum:Object.keys(CAMS)}},required:['shot']},
     async execute(i){guardAI();guardOwn('camera');const k=String(i.shot);if(!CAMS[k])throw new Error('Unknown shot '+k);
-      await claudeWrite({cam:k},'Camera → '+CAMS[k]);const rb=await readback();const ok=rb.cam===k;
-      await verifyLog(ok,'Camera read back ✓','Camera did not move ✗');return {shot:k,readback:rb.cam,verified:ok};}},
+      await claudeWrite({cam:k},'Camera → '+CAMS[k]);const rb=await readback();const r=settle(rb.cam===k,null);
+      await verifyLog(r.v,'Camera read back ✓','Camera did not move ✗','Camera sent'+r.note);return {shot:k,readback:rb.cam,verified:r.v,note:r.note.replace(/^ · /,'')};}},
   {name:'request_stream',description:'Start the stream (applies at once) or request to end it. Ending only creates a confirmation for the human crew; it does not end the stream.',
     inputSchema:{type:'object',properties:{action:{type:'string',enum:['start','end']}},required:['action']},
-    async execute(i){guardAI();guardOwn('stream');if(String(i.action)==='start'){await claudeWrite({stream:'live'},'Stream → live');const rb=await readback();const ok=rb.stream==='live';
-        await verifyLog(ok,'Stream read back ✓','Stream did not start ✗');return {readback:rb.stream,verified:ok};}
+    async execute(i){guardAI();guardOwn('stream');if(String(i.action)==='start'){await claudeWrite({stream:'live'},'Stream → live');const rb=await readback();const r=settle(rb.stream==='live',null);
+        await verifyLog(r.v,'Stream read back ✓','Stream did not start ✗','Stream start sent'+r.note);return {readback:rb.stream,verified:r.v,note:r.note.replace(/^ · /,'')};}
       await write({pendingEnd:true},'CLAUDE','Requested end of stream: waiting for a human');return {status:'awaiting_human_confirmation',stream:S.stream};}}
 ];
 
@@ -806,8 +831,8 @@ async function offline(cue){
   const lookOf=/walk.?in|preshow/.test(q)?'walkin':/break|intermission/.test(q)?'brk':/q ?& ?a|q and a|questions/.test(q)?'qa':/presentation|keynote/.test(q)?'presentation':null;
   const subOf=/house/.test(q)?'house':/wash/.test(q)?'wash':/\bkey\b|fill|spot/.test(q)?'key':/cyc|\bled\b|colou?r/.test(q)?'cyc':null;
   if(subOf){const n=q.match(/(\d{1,3})\s*%?/);const lv=/half/.test(q)?50:/\bfull\b/.test(q)?100:/\b(out|off|down)\b/.test(q)&&!n?0:n?Number(n[1]):null;
-    if(lv!==null){await run('set_lights',{sub:subOf,level:lv});const e=did.find(r=>r.error);if(e)return e.error;return did[0].verified?'Done. '+subOf+' at '+did[0].readback+'%, read back ✓.':'It did not take. Check the log and resend.';}}
-  if(lxOnly&&lookOf){await run('set_lights',{look:lookOf});const e=did.find(r=>r.error);if(e)return e.error;return did[0].verified?'Done. LX '+LX[lookOf].n+' '+LX[lookOf].label+' up, fade complete ✓.':'It did not take. Check the log and resend.';}
+    if(lv!==null){await run('set_lights',{sub:subOf,level:lv});const e=did.find(r=>r.error);if(e)return e.error;return did[0].verified===null?'Sent: '+subOf+' '+did[0].readback+'%. Not verified: no gear link.':did[0].verified?'Done. '+subOf+' at '+did[0].readback+'%, read back ✓.':'It did not take. Check the log and resend.';}}
+  if(lxOnly&&lookOf){await run('set_lights',{look:lookOf});const e=did.find(r=>r.error);if(e)return e.error;return did[0].verified===null?'Sent: LX '+LX[lookOf].n+' '+LX[lookOf].label+'. Not verified: no gear link.':did[0].verified?'Done. LX '+LX[lookOf].n+' '+LX[lookOf].label+' up, fade complete ✓.':'It did not take. Check the log and resend.';}
   if(/walk.?in/.test(q))await run('recall_scene',{scene:'walkin'});
   else if(/break|intermission/.test(q))await run('recall_scene',{scene:'brk'});
   else if(/q ?& ?a|q and a|questions/.test(q))await run('recall_scene',{scene:'qa'});
@@ -826,7 +851,7 @@ async function offline(cue){
   else if(/go live|start (the )?stream/.test(q))await run('request_stream',{action:'start'});
   if(!did.length)return 'Offline parser did not understand. Try a scene name, "audience mic 2", or "remote up 3 dB".';
   const err=did.find(r=>r.error);if(err)return err.error;
-  return did.some(r=>r.verified===false)?'Something did not take. Check the log and resend.':'Done. Every command read back ✓.';
+  return did.some(r=>r.verified===false)?'Something did not take. Check the log and resend.':did.some(r=>r.verified===null)?'Sent. Not verified: no gear confirmed it. Check the log.':'Done. Every command read back ✓.';
 }
 
 /* ---------- Claude via the cuing viewer's own account ---------- */
@@ -844,6 +869,7 @@ function prompt(cue){
   return 'You are the AV operator assisting a human broadcast crew during a live hybrid corporate presentation in Hall A (200 seats, remote participants on Google Meet). A crew member ('+myRole+') just called a cue.\n'
   +'Carry it out with the tools, then reply in ONE short line (max 20 words) stating what is now true according to the read-backs.\n'
   +'Rules: every write tool returns verified true/false from the shared read-back. If verified is false, say plainly what did not take; never claim success without a verified read-back. '
+  +(CORE_RB?'verified null means the command was sent but no gear confirmed it (no Core or no link): say "sent, not verified" and why, never "done". ':'')
   +'You cannot control HUSH; if asked to cut everything, say HUSH belongs to the humans. Ending the stream only requests confirmation from the crew; say it is waiting. '
   +'Tools refuse controls the cuer\'s role does not own; if one refuses, say who owns it. '
   +'If the cue is ambiguous or risky, change nothing and ask one short question. Levels in dB, faders -60 to +10, 0 is unity. "Mic two" means aud2.\n'
@@ -906,7 +932,7 @@ let demoOn=false, demoStop=false, demoSnap=null, demoT=null, demoWake=null;
 const demoBar=$('#demoBar'), demoTxt=$('#demoTxt'), demoStep=$('#demoStep');
 function demoSay(n,txt){demoStep.textContent=n;demoTxt.textContent=txt;demoBar.hidden=false;}
 function demoWait(ms){return new Promise(r=>{demoWake=r;demoT=setTimeout(r,ms);});}
-function demoClaude(patch,what){lastAI={what,at:Date.now(),verified:null};aiTouch(patch);return write(patch,'CLAUDE',what);}
+function demoClaude(patch,what){lastAI={what,at:Date.now(),verified:null,done:false};aiTouch(patch);return write(patch,'CLAUDE',what);}
 function demoScene(k){return Object.assign(presetPatch(k),{preset:k});}
 function demoRestore(){if(!demoSnap)return;const s=demoSnap;demoSnap=null;
   watchMute=true;

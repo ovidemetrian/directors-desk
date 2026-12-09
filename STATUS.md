@@ -2,9 +2,9 @@
 
 Read this first. Update it with every change. Keep it under one screen.
 
-**Last updated:** 2026-11-30
+**Last updated:** 2026-12-09
 **Live:** https://ovidemetrian.github.io/directors-desk/
-**Version:** cache `desk-v80` (sw.js)
+**Version:** cache `desk-v83` (sw.js)
 
 ## Where it stands
 - **Desk** (`index.html`, tablet 10"+ / PC): working simulation. No real gear connected yet.
@@ -20,7 +20,10 @@ Read this first. Update it with every change. Keep it under one screen.
 Desk drives a Q-SYS Core in **Q-SYS Designer, Emulate mode**, through the show box.
 
 ## Open bugs
-1. Claude's "read back ✓" reads the desk's own state, not the Core's answer. It must wait for the show box's Core read-back, or say "not verified: no Core".
+1. Read-back: FIXED on the `?new` link (Dec 9), waiting for Ovi's "make it live". ✓ now comes only from the Core's answer via the show box. No box: "sent · not verified: no Core". Lights, camera, stream: "not verified: no gear link" (no box reads them yet). Core refuses: ✗ "at the Core". Live link keeps the old check until approved (flag `CORE_RB` in desk.js).
+
+## Next after the milestone
+- Video (started Dec 9): scope being set with Ovi.
 
 ## Rules that don't change
 - HUSH and Blackout: human only, never in the grammar.

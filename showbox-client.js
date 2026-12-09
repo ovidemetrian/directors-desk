@@ -52,25 +52,29 @@
     es.onerror = () => { if (live) desk().log('BOX', 'Show box link lost · retrying'); live = false; };
   }
 
-  /* One line in desk.js write() calls this. It turns the desk's patch into box actions. */
+  /* One line in desk.js write() calls this. It turns the desk's patch into box actions and returns their answers (or null). */
   function mirror(patch, change) {
-    if (!live || !patch) return;
-    const src = change && change.src;
+    if (!live || !patch) return null;
+    const src = change && change.src, jobs = [];
     const mark = (n, want) => recentNames.set(n, { at: Date.now(), want });
+    const send = (path, data) => jobs.push(post(path, data).then(r => { result(r); return r; })
+      .catch(() => ({ ok: false, kind: 'fail', line: 'show box did not answer' })));
     if (typeof patch.hush === 'boolean') {               // only the HUSH key (src DIR) gets through; the box checks again
-      if (src !== 'DIR') return;
-      mark('Desk.Hush', patch.hush ? 1 : 0); post('/box/hush', { on: patch.hush, src }).then(result).catch(() => desk().toast('Show box', 'HUSH did not reach the box'));
-      return;
+      if (src !== 'DIR') return null;
+      mark('Desk.Hush', patch.hush ? 1 : 0);
+      jobs.push(post('/box/hush', { on: patch.hush, src }).then(r => { result(r); return r; }).catch(() => { desk().toast('Show box', 'HUSH did not reach the box'); return { ok: false, kind: 'fail', line: 'HUSH did not reach the box' }; }));
+      return Promise.all(jobs);
     }
     if (typeof patch.preset === 'string' && patch.preset) {      // a scene: the snapshot carries its own mutes and levels
       mark('Desk.Scene'); Object.values(CTL).forEach(p => { mark(p + '.Mute'); mark(p + '.Gain'); });   // the snapshot moves them all
-      post('/box/action', { action: 'scene:' + patch.preset, src }).then(result).catch(() => {});
-      return;
+      send('/box/action', { action: 'scene:' + patch.preset, src });
+      return Promise.all(jobs);
     }
     for (const [id, v] of Object.entries(patch.ch || {})) {
-      if (typeof v.mute === 'boolean') { mark(CTL[id] + '.Mute', v.mute ? 1 : 0); post('/box/action', { action: (v.mute ? 'mute:' : 'live:') + id, src }).then(result).catch(() => {}); }
-      if (typeof v.level === 'number') { mark(CTL[id] + '.Gain', v.level); post('/box/action', { action: 'level:' + id, value: v.level, src }).then(result).catch(() => {}); }
+      if (typeof v.mute === 'boolean') { mark(CTL[id] + '.Mute', v.mute ? 1 : 0); send('/box/action', { action: (v.mute ? 'mute:' : 'live:') + id, src }); }
+      if (typeof v.level === 'number') { mark(CTL[id] + '.Gain', v.level); send('/box/action', { action: 'level:' + id, value: v.level, src }); }
     }
+    return jobs.length ? Promise.all(jobs) : null;     // each entry is the box's answer: ok only when the Core itself read back the value
   }
 
   window.ShowBox = {
