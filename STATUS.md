@@ -4,7 +4,7 @@ Read this first. Update it with every change. Keep it under one screen.
 
 **Last updated:** 2026-12-09
 **Live:** https://ovidemetrian.github.io/directors-desk/
-**Version:** cache `desk-v91` (sw.js)
+**Version:** cache `desk-v92` (sw.js)
 
 ## Where it stands
 - **Desk** (`index.html`, tablet 10"+ / PC): working simulation. No real gear connected yet.

@@ -87,14 +87,16 @@
 /* Last page: the title split by the horizon, one word above the line and one below, mirrored */
 .sc .sc-pg.sc-end .sc-corner{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:64px;font-size:156px;line-height:.98;margin:0}
 .sc .sc-end .sc-corner span{display:block}
-.sc .sc-clap{position:absolute;left:50%;top:9%;width:62%;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55));animation:scClap .8s ease both}
+.sc .sc-clap{position:absolute;left:50%;top:9%;width:62%;transform:translateX(-50%);pointer-events:none;animation:scClap .8s ease both}
+.sc .sc-clap img{display:block;width:100%;filter:drop-shadow(0 0 22px rgba(143,233,255,.55)) drop-shadow(0 0 60px rgba(60,160,255,.3)) drop-shadow(0 18px 30px rgba(0,0,0,.5))}
+.sc .sc-clap .sc-scr{position:absolute;left:5.5%;top:35.5%;width:87.5%;height:56%;transform:rotate(-1.2deg);opacity:.92;filter:drop-shadow(0 0 6px rgba(143,233,255,.35))}
 @keyframes scClap{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translateX(-50%)}}
 .sc .sc-ddl{position:absolute;left:0;right:0;bottom:17%;margin:0 auto;width:820px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;transition:opacity .3s;pointer-events:none}
-.sc .sc-ddl .k{display:flex;align-items:center;justify-content:center;height:84px;border-radius:8px;color:rgba(255,255,255,.92);font-family:var(--display);font-weight:600;font-size:40px;letter-spacing:.16em;border:2px solid}
-.sc .sc-ddl .r{background:rgba(116,9,28,.38);border-color:rgba(200,40,70,.55)}
-.sc .sc-ddl .y{background:rgba(217,122,6,.30);border-color:rgba(244,179,34,.55)}
-.sc .sc-ddl .b{background:rgba(13,42,120,.42);border-color:rgba(90,130,240,.55)}
-.sc .sc-ddl .g{grid-column:1/-1;justify-self:center;width:62%;letter-spacing:.32em;background:rgba(15,107,58,.38);border-color:rgba(46,204,113,.55)}
+.sc .sc-ddl .k{display:flex;align-items:center;justify-content:center;height:84px;border-radius:8px;color:#fff;font-family:var(--display);font-weight:600;font-size:40px;letter-spacing:.16em;border:1px solid}
+.sc .sc-ddl .r{background:rgba(116,9,28,.66);border-color:#ff3b5c}
+.sc .sc-ddl .y{background:rgba(217,122,6,.56);border-color:#ffd24a}
+.sc .sc-ddl .b{background:rgba(13,42,120,.68);border-color:#5b8cff}
+.sc .sc-ddl .g{grid-column:1/-1;justify-self:center;width:62%;letter-spacing:.32em;background:rgba(15,107,58,.62);border-color:#3dff8a}
 .sc .sc-pg:not(.on) .sc-ddl{opacity:0!important}
 .sc.sc-clean{cursor:pointer}
 .sc.sc-clean .sc-dots,.sc.sc-clean .sc-keys,.sc.sc-clean #scBar{display:none!important}
@@ -145,7 +147,7 @@
   const esc=s=>s;
   const pageHTML=(p,i)=>{
     let h=`<section class="sc-pg${p.cover?' sc-cover':''}${p.end||p.title?' sc-end':''}${p.title?' sc-title':''}${p.items?' sc-list':''}" data-i="${i}" aria-hidden="true">`+(p.cover?'<p class="sc-mark">Director\'s Desk</p>':(p.title?'<p class="sc-mark sc-corner"><span>Director</span><span>Desk</span></p>':p.end?'<p class="sc-mark sc-corner"><span>'+(TRY?'Director':'Director\'s')+'</span><span>Desk</span></p>':'<p class="sc-mark sc-corner sc-tag">An EPIC show run by an EPIC/OS</p>')+'<p class="sc-kick">'+esc(p.k)+'</p>')+(p.t?`<h2>${p.t}</h2>`:'');
-    if(p.title&&DEPTS)h+='<img class="sc-clap" src="clapper.webp" alt=""><div class="sc-ddl"><span class="k r">SOUND</span><span class="k y">LIGHT</span><span class="k b">CAMERA</span><span class="k g">ACTION</span></div>'; /* clean entrance: labels, not keys; tap anywhere or 3 s */
+    if(p.title&&DEPTS)h+='<div class="sc-clap"><img src="clapper.webp" alt=""><svg class=\"sc-scr\" viewBox=\"0 0 400 240\" aria-hidden=\"true\"><rect x=\"14\" y=\"14\" width=\"236\" height=\"132\" rx=\"4\" fill=\"#0a1a33\" stroke=\"#ff3b5c\" stroke-width=\"3\"/><text x=\"24\" y=\"36\" fill=\"#ff3b5c\" font-size=\"14\" font-family=\"sans-serif\" font-weight=\"700\">PGM</text><rect x=\"40\" y=\"70\" width=\"70\" height=\"60\" rx=\"30\" fill=\"#1b3a6b\"/><rect x=\"130\" y=\"56\" width=\"90\" height=\"74\" rx=\"6\" fill=\"#163056\"/><rect x=\"262\" y=\"14\" width=\"124\" height=\"38\" rx=\"3\" fill=\"#10213d\" stroke=\"#3dff8a\" stroke-width=\"2\"/><rect x=\"262\" y=\"61\" width=\"124\" height=\"38\" rx=\"3\" fill=\"#10213d\"/><rect x=\"262\" y=\"108\" width=\"124\" height=\"38\" rx=\"3\" fill=\"#10213d\"/><g stroke-width=\"6\" stroke-linecap=\"round\"><line x1=\"40\" y1=\"222\" x2=\"40\" y2=\"166\" stroke=\"#ff3b5c\" opacity=\".35\"/><line x1=\"40\" y1=\"222\" x2=\"40\" y2=\"190\" stroke=\"#ff3b5c\"/><line x1=\"90\" y1=\"222\" x2=\"90\" y2=\"166\" stroke=\"#ffd24a\" opacity=\".35\"/><line x1=\"90\" y1=\"222\" x2=\"90\" y2=\"178\" stroke=\"#ffd24a\"/><line x1=\"140\" y1=\"222\" x2=\"140\" y2=\"166\" stroke=\"#5b8cff\" opacity=\".35\"/><line x1=\"140\" y1=\"222\" x2=\"140\" y2=\"200\" stroke=\"#5b8cff\"/><line x1=\"190\" y1=\"222\" x2=\"190\" y2=\"166\" stroke=\"#3dff8a\" opacity=\".35\"/><line x1=\"190\" y1=\"222\" x2=\"190\" y2=\"184\" stroke=\"#3dff8a\"/></g><rect x=\"262\" y=\"170\" width=\"124\" height=\"52\" rx=\"5\" fill=\"rgba(15,107,58,.5)\" stroke=\"#3dff8a\" stroke-width=\"2\"/><text x=\"324\" y=\"203\" fill=\"#eafff2\" font-size=\"18\" font-family=\"sans-serif\" font-weight=\"700\" text-anchor=\"middle\" letter-spacing=\"3\">GO</text></svg></div><div class="sc-ddl"><span class="k r">SOUND</span><span class="k y">LIGHT</span><span class="k b">CAMERA</span><span class="k g">ACTION</span></div>'; /* clean entrance: labels, not keys; tap anywhere or 3 s */
     if(p.s)h+=`<p class="sc-sub">${p.s}</p>`;
     if(p.items)h+='<ul>'+p.items.map(([b,s])=>`<li><b>${b}</b><span>${s}</span></li>`).join('')+'</ul>';
     if(p.end)h+='<p class="sc-credit">Design by Ovi Demetrian</p>';
