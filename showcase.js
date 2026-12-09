@@ -85,7 +85,10 @@
 /* Last page: the title split by the horizon, one word above the line and one below, mirrored */
 .sc .sc-pg.sc-end .sc-corner{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:64px;font-size:156px;line-height:.98;margin:0}
 .sc .sc-end .sc-corner span{display:block}
-.sc .sc-ddl{position:absolute;left:0;right:0;bottom:19%;margin:0;text-align:center;font-family:var(--display);font-weight:600;font-size:40px;letter-spacing:.14em;text-transform:uppercase;color:#cfd6e4;transition:opacity .3s}
+.sc .sc-ddl{position:absolute;left:0;right:0;bottom:19%;margin:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:14px 16px;font-family:var(--display);font-weight:700;font-size:50px;letter-spacing:.12em;transition:opacity .3s}
+.sc .sc-ddl b{font-weight:700;text-shadow:0 0 22px currentColor}
+.sc .sc-ddl i{font-style:normal;color:#ffe9a8;font-size:.7em;text-shadow:0 0 14px #ffcc3d,0 0 30px #ffcc3d}
+.sc .sc-ddl em{flex-basis:100%;text-align:center;font-style:normal;font-weight:700;font-size:1.25em;letter-spacing:.3em;color:#fff;text-shadow:0 0 24px rgba(255,255,255,.6)}
 .sc .sc-pg:not(.on) .sc-ddl{opacity:0!important}
 .sc .sc-end .sc-kick{display:none}
 .sc .sc-sub{font-size:46px;line-height:1.3;color:#f4b322;margin:0}
@@ -134,7 +137,7 @@
   const esc=s=>s;
   const pageHTML=(p,i)=>{
     let h=`<section class="sc-pg${p.cover?' sc-cover':''}${p.end||p.title?' sc-end':''}${p.title?' sc-title':''}${p.items?' sc-list':''}" data-i="${i}" aria-hidden="true">`+(p.cover?'<p class="sc-mark">Director\'s Desk</p>':(p.title?'<p class="sc-mark sc-corner"><span>Director</span><span>Desk</span></p>':p.end?'<p class="sc-mark sc-corner"><span>'+(TRY?'Director':'Director\'s')+'</span><span>Desk</span></p>':'<p class="sc-mark sc-corner sc-tag">An EPIC show run by an EPIC/OS</p>')+'<p class="sc-kick">'+esc(p.k)+'</p>')+(p.t?`<h2>${p.t}</h2>`:'');
-    if(p.title&&DEPTS)h+='<p class="sc-ddl">Sound · Video · Lights · Action</p>'; /* first splash only, plain letters */
+    if(p.title&&DEPTS)h+='<p class="sc-ddl"><b style="color:#6f97ff">SOUND</b><i>✦</i><b style="color:#ff4d63">VIDEO</b><i>✦</i><b style="color:#f4b322">LIGHTS</b><em>ACTION</em></p>'; /* first splash only */
     if(p.s)h+=`<p class="sc-sub">${p.s}</p>`;
     if(p.items)h+='<ul>'+p.items.map(([b,s])=>`<li><b>${b}</b><span>${s}</span></li>`).join('')+'</ul>';
     if(p.end)h+='<p class="sc-credit">Design by Ovi Demetrian</p>';
