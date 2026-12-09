@@ -27,6 +27,7 @@ Desk drives a Q-SYS Core in **Q-SYS Designer, Emulate mode**, through the show b
 - SOUND ✦ VIDEO ✦ LIGHTS (Dec 9, `?new` only, `dept.js`): three department keys + ALL under the header, each in Ovi's key colour (SOUND dark blue, VIDEO cherry red, LIGHTS orange-yellow), same colour on its panel. Scenes renamed ACTION: one GO moves sound, video (`VideoDesk.scenePatch`) and lights. First splash frame only: "Sound · Video · Lights · Action" coloured (SOUND blue, VIDEO red, LIGHTS amber, ACTION white); never on any other page. The "whole show on one desk" page is removed from the splash on `?new`. Later it becomes plain information text on the first page. Only on `?new`; live splash untouched.
 
 ## Rules that don't change
+- Vendor-neutral: the desk speaks its own actions (sound, video, lights); each brand is one adapter on the show box. Any brand can plug in, none is built in. No single-vendor code in the desk.
 - HUSH and Blackout: human only, never in the grammar.
 - Claude never suggests or predicts during a show. It verifies and settles the next step with the Director.
 - The show runs the same with or without AI. No internet needed at showtime.
