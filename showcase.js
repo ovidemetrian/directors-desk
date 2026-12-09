@@ -150,7 +150,7 @@
   const esc=s=>s;
   const pageHTML=(p,i)=>{
     let h=`<section class="sc-pg${p.cover?' sc-cover':''}${p.end||p.title?' sc-end':''}${p.title?' sc-title':''}${p.items?' sc-list':''}" data-i="${i}" aria-hidden="true">`+(p.cover?'<p class="sc-mark">Director\'s Desk</p>':(p.title?'<p class="sc-mark sc-corner"><span>Director</span><span>Desk</span></p>':p.end?'<p class="sc-mark sc-corner"><span>'+(TRY?'Director':'Director\'s')+'</span><span>Desk</span></p>':'<p class="sc-mark sc-corner sc-tag">An EPIC show run by an EPIC/OS</p>')+'<p class="sc-kick">'+esc(p.k)+'</p>')+(p.t?`<h2>${p.t}</h2>`:'');
-    if(p.title&&DEPTS)h+='<div class="sc-clap"><img src="clapper.webp" alt=""><img class=\"sc-scr\" src=\"desk-shot.webp\" alt=\"\"></div><div class="sc-ddl"><span class="k r">SOUND</span><span class="k y">LIGHT</span><span class="k b">CAMERA</span><span class="k g">ACTION</span></div>'; /* clean entrance: labels, not keys; tap anywhere or 3 s */
+    if(p.title&&DEPTS)h+='<div class="sc-clap"><img src="clapper.webp" alt=""></div><div class="sc-ddl"><span class="k r">SOUND</span><span class="k y">LIGHT</span><span class="k b">CAMERA</span><span class="k g">ACTION</span></div>'; /* clean entrance: labels, not keys; tap anywhere or 3 s */
     if(p.s)h+=`<p class="sc-sub">${p.s}</p>`;
     if(p.items)h+='<ul>'+p.items.map(([b,s])=>`<li><b>${b}</b><span>${s}</span></li>`).join('')+'</ul>';
     if(p.end)h+='<p class="sc-credit">Design by Ovi Demetrian</p>';
