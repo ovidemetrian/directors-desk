@@ -226,7 +226,7 @@
     if(then==='demo'){const b=open?document.getElementById('introPlay'):document.getElementById('demoBtn');if(b)b.click();}
     else if(open){const s=document.getElementById('introSkip');if(s)s.click();}
   }
-  if(DEPTS){sc.classList.add('sc-clean');let gone=false;const go=()=>{if(!gone){gone=true;close('desk');}};sc.addEventListener('click',go);const arm=()=>sc.isConnected?setTimeout(go,3000):requestAnimationFrame(arm);arm();} /* 3 s from when the entrance is on screen */
+  if(DEPTS){sc.classList.add('sc-clean');let gone=false;const go=()=>{if(!gone){gone=true;close('desk');}};sc.addEventListener('click',go);const arm=()=>sc.isConnected?setTimeout(go,6000):requestAnimationFrame(arm);arm();} /* 6 s from when the entrance is on screen */
   $m('#scBack').onclick=()=>show(cur-1);
   $m('#scNext').onclick=()=>PAGES[cur].end?close('desk'):show(cur+1);
   $m('#scMid').onclick=()=>{if(PAGES[cur].end)return close('demo');playing=!playing;t0=0;show(cur);};
