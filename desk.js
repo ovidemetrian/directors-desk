@@ -95,6 +95,7 @@ if(bc)bc.onmessage=ev=>{const m=ev.data||{};if(docRef||m.show!==SHOW)return;
   else if(m.t==='state'&&!bcSynced&&m.S&&m.S.ch){S=Object.assign(freshState(),m.S);bcSynced=true;render();addLog('DIR','In step with the other screens',myRole);}};
 setTimeout(()=>{if(!docRef)bcSend({t:'hello',show:SHOW});},1200);
 const SCREENS={all:'Whole desk',audio:'Audio',picture:'Picture',calls:'Calls & Claude',lights:'Lighting',rooms:'Rooms'};
+if(/[?&]new\b/.test(location.search))SCREENS.video='Video'; // video.js, test link only
 let consoleCss=null;
 function setScreen(v,announce){
   if(!SCREENS[v])v='all';
@@ -985,7 +986,9 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&demoOn)stopDemo();});
   box.hidden=false; setTimeout(()=>{try{$('#introPlay').focus();}catch(_){}},50);
 })();
 
-window.deskAPI={log:addLog,toast,aiMode,setScreen};
+window.deskAPI={log:addLog,toast,aiMode,setScreen,
+  write:(patch,src,what)=>write(patch,src||'DIR',what),state:()=>S,owns:k=>owns(k),role:()=>myRole}; // video.js uses write/state/owns
+{const r0=render;render=function(){r0();try{window.VideoDesk&&VideoDesk.render();}catch(_){}};}
 render();
 addLog('CORE','Design running · Presentation scene loaded','');
 })();

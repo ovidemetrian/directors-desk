@@ -4,7 +4,7 @@ Read this first. Update it with every change. Keep it under one screen.
 
 **Last updated:** 2026-12-09
 **Live:** https://ovidemetrian.github.io/directors-desk/
-**Version:** cache `desk-v83` (sw.js)
+**Version:** cache `desk-v84` (sw.js)
 
 ## Where it stands
 - **Desk** (`index.html`, tablet 10"+ / PC): working simulation. No real gear connected yet.
@@ -23,7 +23,7 @@ Desk drives a Q-SYS Core in **Q-SYS Designer, Emulate mode**, through the show b
 1. Read-back: FIXED on the `?new` link (Dec 9), waiting for Ovi's "make it live". ✓ now comes only from the Core's answer via the show box. No box: "sent · not verified: no Core". Lights, camera, stream: "not verified: no gear link" (no box reads them yet). Core refuses: ✗ "at the Core". Live link keeps the old check until approved (flag `CORE_RB` in desk.js).
 
 ## Next after the milestone
-- Video (started Dec 9): scope being set with Ovi.
+- Video (Dec 9, `?new` only): `video.js` adds a **Video** screen: switcher (PVW/PGM, CUT, AUTO, mix time, lower thirds, FTB human only), routing of 8 sources to 8 screens/outputs, playback clips, BACKSTAGE backgrounds as GFX, record + stream status. Gear-neutral action map (`VideoDesk.actions`); every key logs "sent · not verified: no video link". Next: pick the first switcher to link (ATEM, vMix, OBS or NDI) and add its adapter to the show box; Claude video tools after that.
 
 ## Rules that don't change
 - HUSH and Blackout: human only, never in the grammar.
