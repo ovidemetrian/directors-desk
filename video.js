@@ -248,7 +248,15 @@ function render(){
   $('#vOutNow').textContent=(stream?'Stream live':'Stream off')+' · '+(V.rec?'recording':'not recording');
 }
 
-window.VideoDesk={render,actions:ACT,sources:SRC,destinations:DST};
+/* ACTION: what each scene's one GO does to video. Same keys as the desk's scenes. */
+const SCENE_V={
+  walkin:{pgm:'pb',pvw:'cam1',clip:'walkin',dsk:null,bg:'hall'},
+  presentation:{pgm:'cam2',pvw:'slides',clip:null,dsk:'pres'},
+  qa:{pgm:'cam3',pvw:'cam2',clip:null,dsk:'qa'},
+  brk:{pgm:'pb',pvw:'cam1',clip:'brk',dsk:null,bg:'warm'}
+};
+function scenePatch(k,S){if(!SCENE_V[k])return null;pull(S);return JSON.parse(JSON.stringify(Object.assign({},V,SCENE_V[k],{ftb:false,trans:false})));}
+window.VideoDesk={render,actions:ACT,sources:SRC,destinations:DST,scenePatch};
 const go=()=>{build();render();};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();

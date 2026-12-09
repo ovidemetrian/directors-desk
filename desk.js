@@ -145,10 +145,12 @@ for(const c of CH){
   const pb=row.querySelector('.pfl'); pb.setAttribute('aria-label','Listen to '+c.name+' in headphones'); pb.addEventListener('click',()=>togglePfl(c.id));
   refs[c.id]={row,range,mb,pb,db:row.querySelector('.db'),dbm:row.querySelector('.dbm'),meter:row.querySelector('.meter b'),env:0};
 }
-function presetPatch(k){const p=PRESETS[k],ch={};for(const [id,[lv,mu]] of Object.entries(p.ch))ch[id]={level:lv,mute:mu};return Object.assign({ch,cam:p.cam},LX[k]?lxPatch(k):{});}
+function presetPatch(k){const p=PRESETS[k],ch={};for(const [id,[lv,mu]] of Object.entries(p.ch))ch[id]={level:lv,mute:mu};const o=Object.assign({ch,cam:p.cam},LX[k]?lxPatch(k):{});
+  try{const v=window.VideoDesk&&VideoDesk.scenePatch(k,S);if(v)o.vid=v;}catch(_){} // ACTION (?new): one GO moves video too
+  return o;}
 const presetRow=$('#presetRow');
 for(const [k,p] of Object.entries(PRESETS)){const b=document.createElement('button');b.type='button';b.className='sel';b.dataset.k=k;b.textContent=p.label;
-  b.addEventListener('click',()=>{if(gate('scene'))write(Object.assign(presetPatch(k),{preset:k}),'DIR','Scene → '+p.label+' · audio, camera, LX '+LX[k].n+' ('+LX[k].fade+' s)');});presetRow.append(b);}
+  b.addEventListener('click',()=>{if(gate('scene'))write(Object.assign(presetPatch(k),{preset:k}),'DIR',(window.VideoDesk?'ACTION → '+p.label+' · sound, video, LX '+LX[k].n+' ('+LX[k].fade+' s) · video not verified: no video link':'Scene → '+p.label+' · audio, camera, LX '+LX[k].n+' ('+LX[k].fade+' s)'));});presetRow.append(b);}
 const camRow=$('#camRow');
 const camCanvas={};
 for(const [k,l] of Object.entries(CAMS)){const b=document.createElement('button');b.type='button';b.className='tile';b.dataset.k=k;b.setAttribute('aria-label','Take '+l+' camera');
