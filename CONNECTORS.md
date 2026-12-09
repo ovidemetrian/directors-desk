@@ -42,6 +42,10 @@ HUSH, Blackout and Fade to black belong to people. No connector, no brand and no
 - Capabilities are declared, not assumed
 - A connector can be swapped for another brand without changing the Desk, the crew screens or the show
 
+## Free of codecs
+
+The connector carries control and proof, never the picture or the sound itself. No codec inside, no format to license, no royalty to pay. Whatever travels through the gear, HD or 4K, compressed or not, stays between the gear. The connector only says what to do and confirms it was done
+
 ## Every scale
 
 The same connector works from a living room to a factory floor, a convention hall, a large venue or a stadium. A home has a few devices, a stadium has thousands. The rules do not change with the size, only the number of connectors
