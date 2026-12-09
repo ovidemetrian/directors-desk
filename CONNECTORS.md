@@ -1,0 +1,57 @@
+# Director's Desk · The Standard Connector
+
+One open standard for every brand. Any maker, big or small, connects to the Desk the same way and is equal at the control level
+
+Sound, video and lights, any brand, anywhere in the world
+
+---
+
+## Why
+
+A show uses gear from many makers. If each one needs its own special treatment, the good small maker never gets in and the big one gets special buttons. The Standard Connector makes them equal: same entrance, same rules, same proof
+
+No adapting, no converting. Each connector speaks its own gear natively and speaks the Desk's language on the other side
+
+## The five things every connector does
+
+**1 · Introduce itself**
+Says who it is and what it can do, in plain terms
+`switcher · 8 inputs · 2 outputs · lower thirds · fade to black`
+The Desk shows the same keys for every brand. What the gear cannot do is greyed out, never hidden behind a brand menu
+
+**2 · Take the Desk's actions in the Desk's words**
+`program → input 2` · `scene → Q&A` · `light cue 3 GO` · `mute presenter`
+Never brand commands. The connector turns them into its own gear's language
+
+**3 · Read back from the gear itself**
+A green ✓ appears only when the device confirms. What was sent is not proof
+No answer means "sent · not verified", shown plainly to the whole crew
+
+**4 · Report its health**
+Connected, lost, or refusing, and why, in one line the crew can read
+
+**5 · Respect the human keys**
+HUSH, Blackout and Fade to black belong to people. No connector, no brand and no AI can press them
+
+## Equal at control
+
+- No brand gets extra buttons, shortcuts or priority
+- Every connector is held to the same read-back rule
+- Capabilities are declared, not assumed
+- A connector can be swapped for another brand without changing the Desk, the crew screens or the show
+
+## Worldwide connectivity
+
+The show runs local first: the show box runs it with no internet at all. When the show spans cities, the same connectors link sites across the world, so a director in Phoenix can run a camera in Bucharest or a light rig in London, with the same keys, the same rules and the same proof
+
+## AI on the Desk
+
+Built with Claude. The AI works through the same connectors as everyone else and is held to the same rules: it reads the declared capabilities, carries out the Director's cues, and confirms every move with the gear's own read-back. It never predicts, never suggests during a show, and never touches the human keys. The show runs the same with or without AI
+
+## Status
+
+The standard is written. The first connector built is Q-SYS (sound), tested against a simulated Core. Video and lighting connectors come next, to the same five rules
+
+---
+
+Design by Ovi Demetrian · built with Claude · Media Content Delivery LLC
