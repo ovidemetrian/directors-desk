@@ -29,6 +29,7 @@
       ['Then','the first real show']]},
     {k:'',end:true,t:''}
   ];
+  if(DEPTS){const i=PAGES.findIndex(p=>p.cover);if(i>=0)PAGES.splice(i,1);} /* ?new: the 'whole show on one desk' page is gone; the entrance carries SOUND ✦ VIDEO ✦ LIGHTS */
   if(NEW)PAGES.unshift({k:'',title:true,t:''}); /* the title page opens the story and closes it */
   /* test link: the splash font lives inside the app (splash-font.css), asked for before anything moves */
   let fontIn=Promise.resolve();
