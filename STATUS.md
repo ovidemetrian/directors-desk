@@ -4,7 +4,7 @@ Read this first. Update it with every change. Keep it under one screen.
 
 **Last updated:** 2026-12-10
 **Live:** https://ovidemetrian.github.io/directors-desk/
-**Version:** cache `desk-v99` (sw.js)
+**Version:** cache `desk-v100` (sw.js)
 
 ## Where it stands
 - **Desk** (`index.html`, tablet 10"+ / PC): working simulation. No real gear connected yet.
@@ -47,4 +47,5 @@ Desk drives a Q-SYS Core in **Q-SYS Designer, Emulate mode**, through the show b
 - One task per chat. Batch all fixes, one push.
 - Read STATUS.md, then only the files the task touches.
 
+- Dec 10: floating badge now reads MADE BY OVI (twice round the rim), aria label too; small credits keep "built with Claude" (the small credit line in desk.js still says "Made by Ovi with Claude": desk.js is too big for the connector push, left as is). Ovi's reason: not too much cloth around the human element.
 - Dec 9: Ovi said "just make it work": everything from the `?new` link is now live on the plain link.

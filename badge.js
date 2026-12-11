@@ -1,10 +1,10 @@
-/* ===== MADE BY OVI WITH CLAUDE badge: injects itself, then drift · drag & throw · hold still = SYNTHIOSIS ===== */
+/* ===== MADE BY OVI badge: injects itself, then drift · drag & throw · hold still = SYNTHIOSIS ===== */
 (function(){
   "use strict";
   if(document.getElementById('wcBadge')) return;
   var css=document.createElement('link'); css.rel='stylesheet'; css.href='badge.css'; document.head.appendChild(css);
   var holder=document.createElement('div');
-  holder.innerHTML='<button id="wcBadge" type="button" aria-label="Made with Claude. Drag to throw it; hold still to go to SYNTHIOSIS.">'+
+  holder.innerHTML='<button id="wcBadge" type="button" aria-label="Made by Ovi. Drag to throw it; hold still to go to SYNTHIOSIS.">'+
 '<svg viewBox="0 0 88 88" aria-hidden="true">'+
 '  <defs>'+
 '    <radialGradient id="wcPiano" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#3b3b3b"/><stop offset=".55" stop-color="#0b0b0b"/><stop offset="1" stop-color="#000"/></radialGradient>'+
@@ -14,7 +14,7 @@
 '  </defs>'+
 '  <circle cx="44" cy="44" r="42" fill="url(#wcPiano)" stroke="url(#wcRYB)" stroke-width="1.6"/>'+
 '  <circle class="ring" cx="44" cy="44" r="42" fill="none" stroke="#ffc400" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="263.9" transform="rotate(-90 44 44)"/>'+
-'  <g class="rim"><text font-family="system-ui,-apple-system,\'Segoe UI\',sans-serif" font-size="8.1" font-weight="800" fill="#fff"><textPath href="#wcArc" textLength="205" lengthAdjust="spacing">MADE BY <tspan fill="#ffc400">OVI</tspan> WITH <tspan fill="#ff7a1a">CLAUDE</tspan>  ·  </textPath></text></g>'+
+'  <g class="rim"><text font-family="system-ui,-apple-system,\'Segoe UI\',sans-serif" font-size="8.1" font-weight="800" fill="#fff"><textPath href="#wcArc" textLength="205" lengthAdjust="spacing">MADE BY <tspan fill="#ffc400">OVI</tspan>  ·  MADE BY <tspan fill="#ff7a1a">OVI</tspan>  ·  </textPath></text></g>'+
 '  <defs>'+
 '    <linearGradient id="wcNeon" x1="0" y1="0" x2="1" y2="0">'+
 '      <stop offset="0" stop-color="#ff2a4d"/><stop offset=".25" stop-color="#ffb000"/><stop offset=".5" stop-color="#ffe600"/><stop offset=".75" stop-color="#2f8cff"/><stop offset="1" stop-color="#b44dff"/>'+
