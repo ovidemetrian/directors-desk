@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07080c">
+<title>The Connector · Specification v0.1</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<style>
+:root{--f:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--bg:#07080c;--txt:#eef1f7;--dim:#8f97ab;--line:#232838;
+  --red:#74091c;--yel1:#d97a06;--yel2:#f4b322;--blue:#0d2a78;--green:#0d5c2c;--ok:#2fbf62;--sim:#7f9cf5}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:16px/1.5 var(--f)}
+body{display:flex;align-items:center;justify-content:center;padding:12px;
+  background:linear-gradient(rgba(60,120,255,.06) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(60,120,255,.06) 1px,transparent 1px) 0 0/40px 40px,var(--bg)}
+.stage{width:min(94vw,86vh,760px);aspect-ratio:1/1;background:rgba(16,19,27,.95);border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;overflow:hidden;
+  box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:3.2% 5% 0;color:var(--dim);font-size:clamp(10px,1.7vmin,13px);letter-spacing:.14em}
+.page{flex:1;padding:3% 6% 2%;display:none;flex-direction:column;justify-content:center;gap:2.2%;font-size:clamp(11.5px,2.3vmin,18px)}
+.page.on{display:flex}
+h1{margin:0;font-size:clamp(24px,6vmin,46px);letter-spacing:.12em;line-height:1.1}
+h2{margin:0;font-size:clamp(15px,3.5vmin,28px);letter-spacing:.06em}
+p{margin:0;color:#cfd5e2}
+.k{color:var(--dim);font-size:.85em;letter-spacing:.12em}
+ul{margin:0;padding-left:1.1em;color:#cfd5e2}
+li{margin:.25em 0}
+code{font:600 .92em ui-monospace,Menlo,Consolas,monospace;color:#fff;background:#0a0d14;border:1px solid var(--line);border-radius:6px;padding:.05em .4em}
+.chips{display:flex;flex-wrap:wrap;gap:.5em}
+.chips span{font:700 .82em var(--f);letter-spacing:.08em;padding:.45em .8em;border-radius:99px;border:1px solid var(--line);background:#0a0d14}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:4%}
+.box{border:1px solid var(--line);border-radius:14px;padding:5% 6%;background:#0a0d14}
+.box b{display:block;letter-spacing:.12em;font-size:.85em;margin-bottom:.4em}
+.depts{display:flex;gap:2%}
+.depts span{flex:1;text-align:center;font:800 clamp(10px,1.8vmin,14px) var(--f);letter-spacing:.12em;padding:2.4% 0;border-radius:10px;color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:3%;padding:0 5% 4%}
+.nav button,.nav a{flex:0 0 30%;padding:2.6% 0;border:0;border-radius:12px;color:#fff;font:800 clamp(11px,2vmin,15px) var(--f);letter-spacing:.12em;text-align:center;text-decoration:none;cursor:pointer;
+  box-shadow:0 5px 0 rgba(0,0,0,.55),0 8px 14px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.25)}
+.nav button:active,.nav a:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.55)}
+#back{background:linear-gradient(#173a9a,var(--blue))}
+#next{background:linear-gradient(#8e1027,var(--red))}
+.nav a{background:linear-gradient(#167a3c,var(--green))}
+
+button:disabled{opacity:.35}
+</style>
+</head>
+<body>
+<main class="stage" aria-live="polite">
+  <div class="top"><span>SPEC v0.1 · DRAFT</span><span id="count">1 / 12</span></div>
+
+  <section class="page on">
+    <h1>THE<br>CONNECTOR</h1>
+    <h2>A logistics protocol for live shows, with AI logic</h2>
+    <p>The connector of all connectors: one show language for every brand, from a living room to a stadium</p>
+    <div class="depts"><span style="background:var(--red)">SOUND</span><span style="background:linear-gradient(var(--yel2),var(--yel1));color:#2a1600">LIGHT</span><span style="background:var(--blue)">CAMERA</span><span style="background:var(--green)">ACTION</span></div>
+    <p class="k">WORKING TITLE · FINAL NAME PENDING</p>
+  </section>
+
+  <section class="page">
+    <p class="k">1 · WHAT IT IS</p>
+    <h2>Gear moves the signals. The connector moves the show</h2>
+    <p>Today every maker speaks its own language. The same mute is a text line to one microphone and a secured web call to another. The pipes are already solved: open standards carry picture, sound and light across networks, and AI already has its own way to reach tools</p>
+    <p>What nobody has written down is the show itself: who is where, what is ready, what comes next, and whether it really happened. That is this standard</p>
+  </section>
+
+  <section class="page">
+    <p class="k">2 · THE SHOW LANGUAGE</p>
+    <h2>Say it once, in the show's words</h2>
+    <p>The Desk never speaks a brand's language. It sends show actions, and each maker's connector turns them into its own gear's commands</p>
+    <div class="chips"><span>MUTE</span><span>LIVE</span><span>LEVEL</span><span>SCENE</span><span>CUT</span><span>CUE GO</span><span>FADE</span><span>ROUTE</span></div>
+    <p>People answer in the same short words, silently, on their phones</p>
+    <div class="chips"><span>STANDBY</span><span>GO</span><span>HOLD</span><span>CLEAR</span><span>COPY</span><span>DONE</span><span>CAN'T</span></div>
+  </section>
+
+  <section class="page">
+    <p class="k">3 · ROLES AND READINESS</p>
+    <h2>The logistics come first</h2>
+    <ul>
+      <li>The call sheet names every person and every role</li>
+      <li>Each person receives only their own duties</li>
+      <li>Every connection is checked and confirmed by the gear</li>
+      <li><b>Ready to go</b> appears on every screen</li>
+      <li>Only then does the Director press GO</li>
+    </ul>
+    <p>A show is people and gear moving together. The standard carries both</p>
+  </section>
+
+  <section class="page">
+    <p class="k">4 · TWO STATES, ONE TRUTH</p>
+    <h2>Ordered is not done</h2>
+    <div class="two">
+      <div class="box"><b style="color:var(--sim)">ORDERED</b>What the Desk asked for. A simulation may answer it, never as proof</div>
+      <div class="box"><b style="color:var(--ok)">CONFIRMED</b>What the gear itself reported back. The only ✓ that counts</div>
+    </div>
+    <p>When the two differ, the whole crew sees it at once: <b>sent · not verified</b>. The test bench shows both sides next to each other</p>
+  </section>
+
+  <section class="page">
+    <p class="k">5 · EVERY CONNECTOR DOES FIVE THINGS</p>
+    <ul>
+      <li><b>Introduces itself:</b> what it is and what it can do</li>
+      <li><b>Takes the show's words,</b> never brand commands</li>
+      <li><b>Reads back from the gear itself</b></li>
+      <li><b>Reports its health</b> in one plain line</li>
+      <li><b>Respects the human keys</b></li>
+    </ul>
+    <p>Same entrance, same rules, same proof for every maker, big or small. No brand gets extra buttons</p>
+  </section>
+
+  <section class="page">
+    <p class="k">6 · THE HUMAN KEYS</p>
+    <h2>Some keys belong to people</h2>
+    <p><b>HUSH</b> (all microphones off), <b>Blackout</b> and <b>Fade to black</b> are pressed by hands only. No connector, no brand and no AI can press them</p>
+    <p>Recommended: HUSH also wired as a physical contact straight to the sound processor, so it works even if every network in the building fails</p>
+  </section>
+
+  <section class="page">
+    <p class="k">7 · THE SEAL</p>
+    <h2>No witness, no seal</h2>
+    <p>A maker earns the seal by passing an open test that anyone can run again. The device must report its own state. A maker's word alone never passes</p>
+    <p>Nothing to buy, nothing to license. The test is public, so the seal can be checked again tomorrow</p>
+  </section>
+
+  <section class="page">
+    <p class="k">8 · BRIDGES</p>
+    <h2>A way across, not a place to stay</h2>
+    <ul>
+      <li>Each maker builds and keeps its own connector</li>
+      <li>Until it does, a bridge may carry its gear, labelled as a bridge on every screen</li>
+      <li>A bridge follows the same five rules</li>
+      <li>What a bridge cannot read back stays <b>sent · not verified</b></li>
+      <li>The maker's own connector always replaces it</li>
+    </ul>
+  </section>
+
+  <section class="page">
+    <p class="k">9 · AI ON THE DESK</p>
+    <h2>The AI checks the work. The gear signs it</h2>
+    <ul>
+      <li>It works through the same connectors, by the same rules</li>
+      <li>It prepares, checks and confirms with the gear's own read-back</li>
+      <li>It never predicts or suggests during a show</li>
+      <li>Frame-accurate cues run on timecode, not on AI</li>
+      <li>The show runs the same with or without AI</li>
+    </ul>
+  </section>
+
+  <section class="page">
+    <p class="k">10 · BUILT ON WHAT EXISTS</p>
+    <h2>Free of codecs</h2>
+    <p>The connector carries control and proof, never the picture or the sound. No codec, no format to license, no royalty</p>
+    <p>It rides the open pipes already in use: SMPTE ST 2110 and IPMX for video, NMOS for finding and patching devices, Dante and AES67 for audio, sACN, Art-Net and RDM for lights, MCP for AI tools. It does not compete with them. It conducts them</p>
+  </section>
+
+  <section class="page">
+    <p class="k">11 · STATUS</p>
+    <h2>Draft v0.1, open for the makers</h2>
+    <p>Written: the show language, the two states, the five rules, the human keys, the seal and the bridges</p>
+    <p>Next: the open conformance test, and the first two connectors proven on real gear, one sound and one light</p>
+    <p class="k" style="margin-top:4%">DESIGN BY OVI DEMETRIAN · MEDIA CONTENT DELIVERY LLC<br>BUILT WITH CLAUDE</p>
+  </section>
+
+  <nav class="nav">
+    <button id="back" type="button">BACK</button>
+    <a href="index.html">TEST BENCH</a>
+    <button id="next" type="button">NEXT</button>
+  </nav>
+</main>
+<script>
+(function(){
+  const P=[...document.querySelectorAll('.page')];let i=0;
+  const go=n=>{i=Math.max(0,Math.min(P.length-1,n));P.forEach((p,k)=>p.classList.toggle('on',k===i));
+    document.getElementById('count').textContent=(i+1)+' / '+P.length;
+    document.getElementById('back').disabled=i===0;document.getElementById('next').disabled=i===P.length-1};
+  document.getElementById('back').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);
+  addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});
+  go(0);
+})();
+</script>
+</body>
+</html>
