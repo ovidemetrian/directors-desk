@@ -30,7 +30,7 @@ A green ✓ appears only when the device confirms. What was sent is not proof
 No answer means "sent · not verified", shown plainly to the whole crew
 
 **4 · Report its health**
-Connected, lost, or refusing, and why, in one line the crew can read
+Connected, lost, or refusing, and why, in one line the crew can read. In standby, before the show, it runs its own self-check and reports READY, or says what is missing
 
 **5 · Respect the human keys**
 HUSH, Blackout and Fade to black belong to people. No connector, no brand and no AI can press them
