@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07080c">
-<title>IUDC · Specification v0.1</title>
+<title>IUDC (Intelligent Universal Digital Connector) · Specification v0.2</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <style>
@@ -46,11 +46,12 @@ button:disabled{opacity:.35}
 </head>
 <body>
 <main class="stage" aria-live="polite">
-  <div class="top"><span>SPEC v0.1 · DRAFT</span><span id="count">1 / 12</span></div>
+  <div class="top"><span>IUDC · SPEC v0.2 · DRAFT</span><span id="count">1 / 14</span></div>
 
   <section class="page on">
     <h1>IUDC</h1>
-    <h2>A logistics protocol for live shows</h2>
+    <h2>Intelligent Universal Digital Connector</h2>
+    <p><b>A logistics protocol for live shows</b></p>
     <p>The connector of all connectors: one show language for every brand, from a living room to a stadium</p>
     <div class="depts"><span style="background:var(--red)">SOUND</span><span style="background:linear-gradient(var(--yel2),var(--yel1));color:#2a1600">LIGHT</span><span style="background:var(--blue)">CAMERA</span><span style="background:var(--green)">ACTION</span></div>
     <p class="k">IUDC.IO · THE STANDARD CONNECTOR</p>
@@ -108,21 +109,49 @@ button:disabled{opacity:.35}
   </section>
 
   <section class="page">
-    <p class="k">6 · THE HUMAN KEYS</p>
-    <h2>Some keys belong to people</h2>
-    <p><b>HUSH</b> (all microphones off), <b>Blackout</b> and <b>Fade to black</b> are pressed by hands only. No connector, no brand and no AI can press them</p>
-    <p>Recommended: HUSH also wired as a physical contact straight to the sound processor, so it works even if every network in the building fails</p>
+    <p class="k">6 · THE HUSH PROTOCOL</p>
+    <h2>One key stops the show safely</h2>
+    <p><b>Intent:</b> stop safely, protect the audience, stay ready to resume</p>
+    <ul>
+      <li><b>Sound:</b> every microphone, remote feed and playback goes silent</li>
+      <li><b>Video:</b> screens and stream show <i>Technical difficulties · Please stand by</i>. Recording keeps running</li>
+      <li><b>Lights:</b> a safe hold look, never black: stage dims, house lights up. Exit lights stay untouched</li>
+      <li><b>Release:</b> a human only, with one deliberate press. Nothing resumes by itself</li>
+    </ul>
   </section>
 
   <section class="page">
-    <p class="k">7 · THE SEAL</p>
+    <p class="k">7 · HUSH BOTH WAYS</p>
+    <h2>Every brand speaks HUSH</h2>
+    <ul>
+      <li><b>Down:</b> the Desk sends one HUSH. Each maker's connector carries it out natively, using the gear's own mute-all where it has one</li>
+      <li><b>Up:</b> when a device raises its own emergency mute, its connector reports it, and the Director decides whether to make it global</li>
+      <li><b>Proof:</b> every device confirms its hold state. The Desk shows SOUND, LIGHT and VIDEO turning green, row by row</li>
+      <li><b>Priority:</b> HUSH beats every cue in flight. Nothing fires while it holds</li>
+      <li><b>Hands only:</b> no connector, no brand and no AI can press or release HUSH. The same holds for Blackout and Fade to black</li>
+    </ul>
+  </section>
+
+  <section class="page">
+    <p class="k">8 · A KEY FOR THE HAND</p>
+    <h2>HUSH you can feel, not brush by mistake</h2>
+    <ul>
+      <li>A physical HUSH key with a flip cover: lift, then press. A fly on the glass can never stop the show</li>
+      <li>It plugs into the tablet or the show box by USB and appears as a single keyboard key, so it needs no driver</li>
+      <li>A wired contact also runs straight into the sound processor and the lighting console's stored hold look, so HUSH works even if every network fails</li>
+      <li>The on-screen HUSH remains as a second path, never the only one</li>
+    </ul>
+  </section>
+
+  <section class="page">
+    <p class="k">9 · THE SEAL</p>
     <h2>No witness, no seal</h2>
     <p>A maker earns the seal by passing an open test that anyone can run again. The device must report its own state. A maker's word alone never passes</p>
     <p>Nothing to buy, nothing to license. The test is public, so the seal can be checked again tomorrow</p>
   </section>
 
   <section class="page">
-    <p class="k">8 · BRIDGES</p>
+    <p class="k">10 · BRIDGES</p>
     <h2>A way across, not a place to stay</h2>
     <ul>
       <li>Each maker builds and keeps its own connector</li>
@@ -134,7 +163,7 @@ button:disabled{opacity:.35}
   </section>
 
   <section class="page">
-    <p class="k">9 · AN OPTIONAL HELPER</p>
+    <p class="k">11 · AN OPTIONAL HELPER</p>
     <h2>The show runs without it. When it helps, the gear still signs</h2>
     <ul>
       <li>It works through the same connectors, by the same rules</li>
@@ -146,17 +175,17 @@ button:disabled{opacity:.35}
   </section>
 
   <section class="page">
-    <p class="k">10 · BUILT ON WHAT EXISTS</p>
+    <p class="k">12 · BUILT ON WHAT EXISTS</p>
     <h2>Free of codecs</h2>
     <p>The connector carries control and proof, never the picture or the sound. No codec, no format to license, no royalty</p>
     <p>It rides the open pipes already in use: SMPTE ST 2110 and IPMX for video, NMOS for finding and patching devices, Dante and AES67 for audio, sACN, Art-Net and RDM for lights, MCP for AI tools. It does not compete with them. It conducts them</p>
   </section>
 
   <section class="page">
-    <p class="k">11 · STATUS</p>
-    <h2>Draft v0.1, open for the makers</h2>
-    <p>Written: the show language, the two states, the five rules, the human keys, the seal and the bridges</p>
-    <p>Next: the open conformance test, and the first two connectors proven on real gear, one sound and one light</p>
+    <p class="k">13 · STATUS</p>
+    <h2>Draft v0.2, open for the makers</h2>
+    <p>Written: the show language, the two states, the five rules, the HUSH protocol and its physical key, the seal and the bridges</p>
+    <p>Next: the open conformance test, the physical HUSH key on the Desk, and the first two connectors proven on real gear, one sound and one light</p>
     <p class="k" style="margin-top:4%">DESIGN BY OVI DEMETRIAN · MEDIA CONTENT DELIVERY LLC<br>BUILT WITH CLAUDE</p>
   </section>
 
