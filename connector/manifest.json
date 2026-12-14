@@ -1,6 +1,6 @@
 {
-  "name": "The Connector · Test Bench",
-  "short_name": "Connector",
+  "name": "IUDC · Test Bench",
+  "short_name": "IUDC",
   "description": "Director's Desk connector test bench: what the Desk ordered next to what the gear confirmed",
   "start_url": "./index.html",
   "scope": "./",

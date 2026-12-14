@@ -2,7 +2,7 @@
 
 Read this first. Update it with every change. Keep it under one screen.
 
-**Last updated:** 2026-12-10
+**Last updated:** 2026-12-13
 **Live:** https://ovidemetrian.github.io/directors-desk/
 **Version:** cache `desk-v100` (sw.js)
 
@@ -28,16 +28,16 @@ Desk drives a Q-SYS Core in **Q-SYS Designer, Emulate mode**, through the show b
 - SOUND ✦ VIDEO ✦ LIGHTS (Dec 9, live, `dept.js`): three department keys + ALL under the header, each in Ovi's key colour (SOUND dark blue, VIDEO cherry red, LIGHTS orange-yellow), same colour on its panel. Scenes renamed ACTION: one GO moves sound, video (`VideoDesk.scenePatch`) and lights. First splash frame only: four raised keys, SOUND (red) · LIGHT (yellow) · CAMERA (blue) on one row, ACTION (green) underneath. The splash is ONE clean entrance: no story pages, no Back/Pause/Next, no dots; clapperboard (clapper.webp, keyed from Ovi's image) above the title; SOUND/LIGHT/CAMERA/ACTION are flat semi-transparent labels, not keys; tap anywhere or 8 s on screen opens the desk. The "whole show on one desk" page is removed from the splash on `?new`. Later it becomes plain information text on the first page. 
 
 ## Connector test bench (Dec 10, new page, test link)
-- `connector/` (own PWA): `index.html` test bench, `spec.html` spec v0.1 (square stage, Back / Test bench / Next), `manifest.json`, `sw.js` (cache `connector-v1`, never caches `/box/`).
+- `connector/` (own PWA): `index.html` test bench, `spec.html` spec v0.1 (square stage, Back / Test bench / Next), `manifest.json`, `sw.js` (cache `connector-v2`, never caches `/box/`).
 - Split view: left SIMULATION (what the Desk ordered, answered by simulated gear, tag "simulated", never a green ✓), right REAL GEAR (only the gear's own answer turns green). Rows differ → amber outline on both sides.
 - Under 640 px (phone, folded fold): one side at a time, SIMULATION / REAL GEAR keys. 640 px and up (tablet, open fold): both sides.
 - Keys: SOUND red (presenter mic), LIGHT yellow (stage wash), CAMERA blue (next camera), ACTION green (GO: mic live, wash 80%, Cam 2).
 - Real side: from a show box, SOUND sends `mute:pres` / `live:pres` to `/box/action`; ✓ only when the Core reads back. LIGHT and CAMERA: "no connector on the box yet". On GitHub Pages: "not sent · no box".
-- MADE BY OVI badge (own, draggable) opens the spec. Name of the standard still pending: pages say "The Connector".
+- MADE BY OVI badge (own, draggable) opens the spec. Name of the standard: **IUDC** (locked by Ovi Dec 13; domain iudc.io, bought Dec 10 at Cloudflare, redirects to mediacontentdelivery.com for now).
 - Open question: department colours differ between the splash (SOUND red, CAMERA blue) and `dept.js` (SOUND dark blue, VIDEO cherry red). The bench follows the splash. Ovi to decide.
 
 ## Rules that don't change
-- Vendor-neutral: the desk speaks its own actions (sound, video, lights); each brand is one connector on the show box, speaking that gear natively (no adapting, no converting). Any brand can connect, none is built in. No single-vendor code in the desk. The open standard: CONNECTORS.md (working name EPIC LINK, under review) and `connector/spec.html`.
+- Vendor-neutral: the desk speaks its own actions (sound, video, lights); each brand is one connector on the show box, speaking that gear natively (no adapting, no converting). Any brand can connect, none is built in. No single-vendor code in the desk. The open standard: CONNECTORS.md (name: IUDC, iudc.io) and `connector/spec.html`.
 - HUSH and Blackout: human only, never in the grammar.
 - Claude never suggests or predicts during a show. It verifies and settles the next step with the Director.
 - The show runs the same with or without AI. No internet needed at showtime.
