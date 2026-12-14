@@ -88,9 +88,9 @@ footer{color:var(--dim);font-size:11px;text-align:center}
   </header>
 
   <div class="keys" role="group" aria-label="Pre-show test">
-    <button class="key k-run" id="run">RUN TEST<small>Steps 1 to 6 run by themselves</small></button>
-    <button class="key k-hush" id="hush" disabled>HUSH<small>Step 7 · hands only</small></button>
-    <button class="key k-rel" id="rel" disabled>RELEASE<small>Step 8 · hands only</small></button>
+    <button class="key k-run" id="run">RUN TEST<small>Steps 1 to 9 run by themselves</small></button>
+    <button class="key k-hush" id="hush" disabled>HUSH<small>Step 10 · hands only</small></button>
+    <button class="key k-rel" id="rel" disabled>RELEASE<small>Step 11 · hands only</small></button>
     <a class="key k-back" href="index.html">TEST BENCH<small>Back to cues</small></a>
   </div>
 
@@ -125,8 +125,11 @@ const STEPS=[
   ['cues','Artist\'s cue sheet','Every cue has a time, the artist\'s words and at least one department'],
   ['crew','Crew check-in','Director, A1, LD, Camera, Stream, Floor each answer COPY'],
   ['intro','Connectors self-check in standby','Each connector checks its own gear and reports READY'],
-  ['sound','SOUND read-back','Presenter mic muted, then live again, confirmed by the processor'],
-  ['light','LIGHT and VIDEO read-back','Stage wash cue and camera cut, confirmed by the gear'],
+  ['sound','Mic read-back','Presenter mic muted, then live again, confirmed by the processor'],
+  ['tone','Speaker check','A test tone through each zone in turn: mains, center, subs, fills, delays, monitors'],
+  ['music','Test music','A reference track through the whole system at show level'],
+  ['light','Lighting sequence','Every position dims up and down, then red, green, blue, white, then house lights'],
+  ['gfx','Graphics and titling','Title card, lower third, BACKSTAGE background and slate on every screen'],
   ['run','Cue run-through','Every artist cue fired in order, each department answering'],
   ['hush','HUSH dry run','Hands press HUSH: sound silent, screens show the slate, lights to the hold look'],
   ['release','Release and restore','Hands release: every department back to its last state'],
@@ -174,6 +177,8 @@ async function realStep(key){
       set('r',key,'warn','next connector',(CUES.length-need)+' of '+CUES.length+' cues use only sound. '+need+' wait for lighting or video connectors');log('BOX','Cue run-through · '+need+' cue(s) wait for lighting or video connectors','w')
     }else if(key==='intro'){const h=await (await fetch('/box/hello',{cache:'no-store'})).json();
       set('r',key,'warn','next connector',h&&h.core?'Sound: the processor reports '+(h.core.State||'present')+'. Lights and video connectors come next':'Each maker\'s connector reports READY here');log('BOX','Standby self-check · sound side '+(h&&h.core?'reported':'waiting'),'w')
+    }else if(key==='tone'||key==='music'){set('r',key,'warn','next connector','Plays through the processor once its tone and playback controls are on the box');log('BOX',key.toUpperCase()+' · waits for the playback connector','w')
+    }else if(key==='gfx'){set('r',key,'warn','next connector','Shows on the screens once the video and graphics connectors are on the box');log('BOX','GRAPHICS · waits for its connector','w')
     }else if(key==='clock'){realOK.clock=true;set('r',key,'ok','✓ confirmed','This screen runs on the show box clock');log('BOX','Clock from the show box','c')}
     else{set('r',key,'warn','next connector',key==='crew'?'Crew Radio check-in arrives through the box':key==='intro'?'Each maker\'s connector introduces itself':'Lighting and video connectors come next');log('BOX',key.toUpperCase()+' · waits for its connector','w')}
   }catch(e){set('r',key,'warn','sent · not verified','The show box did not answer');log('BOX',key.toUpperCase()+' · no answer','w')}
@@ -184,6 +189,10 @@ async function simStep(key){
     log('ARTIST',CUES.length+' cues on the sheet','o')}
   else if(key==='run'){for(const c of CUES.filter(c=>c[1].trim()&&c[2])){await wait(200);log('CUE '+c[0],c[1]+' · '+c[2].split('').map(k=>DEPT[k]).join(' + '),'o')}}
   else if(key==='crew'){for(const c of CREW){await wait(220);log(c,'COPY','o')}}
+  else if(key==='tone'){for(const z of ['Main left','Main right','Center','Subs','Front fills','Delays','Monitors']){await wait(180);log('SOUND',z+' · test tone · present','o')}}
+  else if(key==='music'){await wait(300);log('SOUND','Reference track · full system · level matched','o')}
+  else if(key==='light'){for(const p of ['Front wash','Back light','Spots','Side light']){await wait(160);log('LIGHT',p+' · 0 to 100 to 0 · smooth','o')}await wait(160);log('LIGHT','Colour check · red · green · blue · white','o');log('LIGHT','House lights · up and down','o')}
+  else if(key==='gfx'){for(const sc of ['Big screen','Side screen left','Side screen right','Confidence monitor','Stream']){await wait(180);log('VIDEO',sc+' · title · lower third · background · slate','o')}}
   else if(key==='intro'){await wait(300);log('SOUND','self-check passed · mic ×5 · mute · level · scene · READY','o');log('LIGHT','self-check passed · wash · spots · cue GO · hold look · READY','o');log('VIDEO','self-check passed · 8 in · 8 out · cut · slate · READY','o')}
   else if(key==='hush'){await wait(250);log('SOUND','all mics, remote feeds and playback silent','o');log('VIDEO','screens and stream: Technical difficulties · Please stand by','o');log('LIGHT','hold look: stage dim, house up','o')}
   else if(key==='release'){await wait(250);log('ALL','back to the last state','o')}
@@ -195,12 +204,12 @@ $('run').onclick=async()=>{
   if(running)return;running=true;$('run').disabled=true;
   for(const k in simOK)delete simOK[k];for(const k in realOK)delete realOK[k];rows('simRows','s');rows('realRows','r');
   log('DIRECTOR','Pre-show test started','o');
-  for(const k of ['cues','crew','intro','sound','light','run'])await step(k);
+  for(const k of ['cues','crew','intro','sound','tone','music','light','gfx','run'])await step(k);
   now('hush');set('s','hush','warn','press HUSH');set('r','hush','warn','press HUSH');
-  $('hush').disabled=false;log('DESK','Step 7 waits for human hands: press HUSH','w');verdict();
+  $('hush').disabled=false;log('DESK','Step 10 waits for human hands: press HUSH','w');verdict();
 };
 $('hush').onclick=async()=>{$('hush').disabled=true;$('hush').classList.add('on');log('DIRECTOR','HUSH pressed by hand','o');await step('hush');
-  now('release');set('s','release','warn','press RELEASE');set('r','release','warn','press RELEASE');$('rel').disabled=false;log('DESK','Step 8 waits for human hands: press RELEASE','w')};
+  now('release');set('s','release','warn','press RELEASE');set('r','release','warn','press RELEASE');$('rel').disabled=false;log('DESK','Step 11 waits for human hands: press RELEASE','w')};
 $('rel').onclick=async()=>{$('rel').disabled=true;$('hush').classList.remove('on');log('DIRECTOR','RELEASE pressed by hand','o');await step('release');await step('clock');now('');
   running=false;$('run').disabled=false;$('run').firstChild.textContent='RUN AGAIN';log('DESK','Pre-show test finished','c')};
 function show(side){$('split').dataset.show=side;$('fSim').classList.toggle('sel',side==='sim');$('fReal').classList.toggle('sel',side==='real')}
