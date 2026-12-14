@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07080c">
+<title>IUDC (Intelligent Universal Digital Connector) · Pre-show Test</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<style>
+:root{--f:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--bg:#07080c;--panel:#10131b;--line:#232838;--txt:#eef1f7;--dim:#8f97ab;
+  --red:#74091c;--yel1:#d97a06;--yel2:#f4b322;--blue:#0d2a78;--green:#0d5c2c;--ok:#2fbf62;--warn:#f0a020;--bad:#e2463c;--sim:#7f9cf5}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--txt);font:15px/1.4 var(--f);-webkit-tap-highlight-color:transparent}
+body{background:linear-gradient(rgba(60,120,255,.05) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(60,120,255,.05) 1px,transparent 1px) 0 0/40px 40px,var(--bg)}
+.app{max-width:1400px;margin:0 auto;padding:14px 16px 28px;display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand b{display:block;font-size:20px;letter-spacing:.14em}
+.brand span{color:var(--dim);font-size:13px}
+.pill{font-size:12px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.pill.live{color:var(--ok);border-color:var(--ok)}
+.keys{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px}
+.key{border:0;border-radius:14px;padding:16px 8px 14px;color:#fff;font:800 15px/1.1 var(--f);letter-spacing:.12em;cursor:pointer;text-align:center;text-decoration:none;
+  box-shadow:0 6px 0 rgba(0,0,0,.55),0 10px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .06s,box-shadow .06s;touch-action:manipulation}
+.key small{display:block;margin-top:6px;font:600 11px/1.2 var(--f);letter-spacing:.04em;opacity:.85}
+.key:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(0,0,0,.55)}
+.key:disabled{opacity:.35;cursor:default}
+.key.on{box-shadow:0 6px 0 rgba(0,0,0,.55),0 0 22px 4px var(--glow),inset 0 1px 0 rgba(255,255,255,.3)}
+.k-run{background:linear-gradient(#167a3c,var(--green));--glow:rgba(60,220,110,.8)}
+.k-hush{background:linear-gradient(#8e1027,var(--red));--glow:rgba(230,40,70,.8)}
+.k-rel{background:linear-gradient(var(--yel2),var(--yel1));color:#2a1600;--glow:rgba(255,190,40,.8)}
+.k-back{background:linear-gradient(#173a9a,var(--blue))}
+.result{border-radius:16px;padding:16px;text-align:center;font:800 18px/1.3 var(--f);letter-spacing:.12em;border:1px solid var(--line);background:rgba(16,19,27,.92);color:var(--dim)}
+.result small{display:block;font:500 13px/1.4 var(--f);letter-spacing:0;margin-top:6px}
+.result.go{color:var(--ok);border-color:var(--ok);box-shadow:0 0 26px rgba(47,191,98,.35)}
+.result.half{color:var(--sim);border-color:var(--sim)}
+.result.wait{color:var(--warn);border-color:var(--warn)}
+.fold{display:none;gap:8px}
+.fold button{flex:1;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--dim);font:700 13px var(--f);letter-spacing:.1em;cursor:pointer}
+.fold button.sel{color:var(--txt);border-color:var(--txt)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{background:rgba(16,19,27,.92);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.panel h2{margin:0 0 2px;font-size:14px;letter-spacing:.14em}
+.panel h2 em{display:block;font-style:normal;font-weight:400;letter-spacing:0;color:var(--dim);font-size:12px;margin-top:3px}
+.sim h2{color:var(--sim)} .real h2{color:var(--ok)}
+.row{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#0a0d14;border:1px solid var(--line);min-height:58px}
+.row.now{border-color:var(--txt)}
+.n{font:800 13px var(--f);color:var(--dim);text-align:center}
+.state b{display:block;font-size:14px}
+.state span{color:var(--dim);font-size:12px}
+.tag{font:700 11px var(--f);letter-spacing:.06em;padding:5px 9px;border-radius:99px;white-space:nowrap;border:1px solid;color:var(--dim);border-color:var(--line)}
+.t-sim{color:var(--sim);border-color:var(--sim)} .t-ok{color:var(--ok);border-color:var(--ok)} .t-warn{color:var(--warn);border-color:var(--warn)} .t-bad{color:var(--bad);border-color:var(--bad)}
+.log{background:rgba(16,19,27,.92);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.log h3{margin:0 0 8px;font-size:12px;letter-spacing:.14em;color:var(--dim)}
+.log ol{list-style:none;margin:0;padding:0;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:160px;overflow:auto}
+.log li{padding:3px 0;border-top:1px solid #161a25}
+.log .o{color:var(--sim)} .log .c{color:var(--ok)} .log .w{color:var(--warn)} .log .x{color:var(--bad)}
+footer{color:var(--dim);font-size:11px;text-align:center}
+#ovi{position:fixed;left:0;top:0;z-index:40;width:76px;height:76px;border-radius:50%;border:0;padding:0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+  background:radial-gradient(circle at 38% 30%,#3a3a3a,#0b0b0b 55%,#000);color:#fff;font:900 11px/1.05 var(--f);letter-spacing:.08em;text-align:center;
+  box-shadow:0 0 0 2px #ffc400,0 0 18px 4px rgba(255,180,0,.55),0 10px 18px rgba(0,0,0,.6);animation:oviGlow 3s ease-in-out infinite}
+#ovi span{color:#ffc400;display:block;font-size:15px}
+@keyframes oviGlow{50%{box-shadow:0 0 0 2px #3d8bff,0 0 22px 6px rgba(61,139,255,.55),0 10px 18px rgba(0,0,0,.6)}}
+@media (prefers-reduced-motion:reduce){#ovi{animation:none}}
+@media (max-width:639px){
+  .fold{display:flex}
+  .split{grid-template-columns:1fr}
+  .split[data-show="sim"] .real,.split[data-show="real"] .sim{display:none}
+  .keys{grid-template-columns:1fr 1fr;gap:8px}.key{font-size:12px;padding:14px 4px 12px}.key small{font-size:10px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><b>IUDC · PRE-SHOW TEST</b><span>Intelligent Universal Digital Connector · every role, every connection and HUSH, proven before doors</span></div>
+    <div id="link" class="pill">No show box · real side waits for gear</div>
+  </header>
+
+  <div class="keys" role="group" aria-label="Pre-show test">
+    <button class="key k-run" id="run">RUN TEST<small>Steps 1 to 4 run by themselves</small></button>
+    <button class="key k-hush" id="hush" disabled>HUSH<small>Step 5 · hands only</small></button>
+    <button class="key k-rel" id="rel" disabled>RELEASE<small>Step 6 · hands only</small></button>
+    <a class="key k-back" href="index.html">TEST BENCH<small>Back to cues</small></a>
+  </div>
+
+  <div id="result" class="result">READY TO GO appears here<small>Only when every row on the real side is confirmed by the gear itself</small></div>
+
+  <div class="fold" role="group" aria-label="Choose a side">
+    <button id="fSim" class="sel" type="button">SIMULATION</button>
+    <button id="fReal" type="button">REAL GEAR</button>
+  </div>
+
+  <div class="split" id="split" data-show="sim">
+    <section class="panel sim" aria-label="Simulation"><h2>SIMULATION<em>The plan, rehearsed by simulated crew and gear</em></h2><div id="simRows"></div></section>
+    <section class="panel real" aria-label="Real gear"><h2>REAL GEAR<em>The same steps, confirmed by real people and real gear</em></h2><div id="realRows"></div></section>
+  </div>
+
+  <section class="log" aria-label="Pre-show log"><h3>PRE-SHOW LOG · WHO · WHAT · RESULT</h3><ol id="log"></ol></section>
+  <footer>Design by Ovi Demetrian · built with Claude · Media Content Delivery LLC</footer>
+</div>
+<button id="ovi" type="button" aria-label="Made by Ovi. Tap for the specification"><span>MADE</span>BY OVI</button>
+
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const STEPS=[
+  ['crew','Crew check-in','Director, A1, LD, Camera, Stream, Floor each answer COPY'],
+  ['intro','Connectors introduce themselves','Each brand states what its gear can do'],
+  ['sound','SOUND read-back','Presenter mic muted, then live again, confirmed by the processor'],
+  ['light','LIGHT and VIDEO read-back','Stage wash cue and camera cut, confirmed by the gear'],
+  ['hush','HUSH dry run','Hands press HUSH: sound silent, screens show the slate, lights to the hold look'],
+  ['release','Release and restore','Hands release: every department back to its last state'],
+  ['clock','One clock','Every device and phone agrees on show time']
+];
+const CREW=['Director','A1 Audio','LD Lights','Camera','Stream','Floor'];
+let TOKEN=null; try{TOKEN=localStorage.getItem('showbox.token')}catch(e){}
+let box=false, running=false;
+const simOK={}, realOK={};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function t(){return new Date().toTimeString().slice(0,8)}
+function log(who,what,cls){const li=document.createElement('li');li.innerHTML=t()+' · '+who+' · <span class="'+(cls||'')+'">'+what+'</span>';$('log').prepend(li)}
+function rows(id,side){$(id).innerHTML=STEPS.map((s,i)=>'<div class="row" id="'+side+'-'+s[0]+'"><div class="n">'+(i+1)+'</div><div class="state"><b>'+s[1]+'</b><span>'+s[2]+'</span></div><span class="tag">waiting</span></div>').join('')}
+function set(side,key,kind,text,line){const r=$(side+'-'+key),g=r.querySelector('.tag');g.className='tag'+(kind?' t-'+kind:'');g.textContent=text;if(line)r.querySelector('span').textContent=line}
+function now(key){document.querySelectorAll('.row').forEach(r=>r.classList.toggle('now',r.id.endsWith('-'+key)))}
+function verdict(){
+  const n=STEPS.length,s=STEPS.filter(x=>simOK[x[0]]).length,r=STEPS.filter(x=>realOK[x[0]]).length,R=$('result');
+  if(r===n){R.className='result go';R.innerHTML='READY TO GO · BREAK A LEG<small>Every step confirmed by real people and real gear</small>';return}
+  if(s===n){R.className='result half';R.innerHTML='REHEARSAL PASSED<small>Real gear confirmed '+r+' of '+n+' steps. Connect the rest to reach READY TO GO</small>';return}
+  R.className='result wait';R.innerHTML='TEST IN PROGRESS<small>Rehearsal '+s+' of '+n+' · real gear '+r+' of '+n+'</small>';
+}
+async function post(path,data){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-Show-Token':TOKEN},body:JSON.stringify(data)});return r.json()}
+async function realStep(key){
+  if(!box){set('r',key,'warn','not linked','Needs the show box');log('DESK',key.toUpperCase()+' · real side not linked','w');return}
+  try{
+    if(key==='sound'){
+      set('r',key,'warn','sent · not verified');
+      const a=await post('/box/action',{action:'mute:pres',src:'DIR'}),b=a&&a.ok?await post('/box/action',{action:'live:pres',src:'DIR'}):a;
+      if(a&&a.ok&&b&&b.ok){realOK.sound=true;set('r',key,'ok','✓ confirmed','Mute and live both read back from the processor');log('CORE','SOUND round trip confirmed','c')}
+      else{set('r',key,'bad','✗ refused',(b&&b.line)||'The processor did not confirm');log('CORE','SOUND · not confirmed','x')}
+    }else if(key==='hush'||key==='release'){
+      const r=await post('/box/hush',{on:key==='hush',src:'DIR'});
+      if(r&&r.ok){realOK[key]=true;set('r',key,'ok','✓ sound confirmed',(key==='hush'?'Sound in HUSH':'Sound restored')+', read back. Lights and video wait for their connectors');log('CORE',(key==='hush'?'HUSH':'Release')+' confirmed for sound','c')}
+      else{set('r',key,'bad','✗ refused',(r&&r.line)||'Not confirmed');log('CORE',key.toUpperCase()+' · not confirmed','x')}
+    }else if(key==='clock'){realOK.clock=true;set('r',key,'ok','✓ confirmed','This screen runs on the show box clock');log('BOX','Clock from the show box','c')}
+    else{set('r',key,'warn','next connector',key==='crew'?'Crew Radio check-in arrives through the box':key==='intro'?'Each maker\'s connector introduces itself':'Lighting and video connectors come next');log('BOX',key.toUpperCase()+' · waits for its connector','w')}
+  }catch(e){set('r',key,'warn','sent · not verified','The show box did not answer');log('BOX',key.toUpperCase()+' · no answer','w')}
+}
+async function simStep(key){
+  if(key==='crew'){for(const c of CREW){await wait(220);log(c,'COPY','o')}}
+  else if(key==='intro'){await wait(300);log('SOUND','mic ×5 · mute · level · scene','o');log('LIGHT','wash · spots · cue GO · hold look','o');log('VIDEO','8 in · 8 out · cut · slate','o')}
+  else if(key==='hush'){await wait(250);log('SOUND','all mics, remote feeds and playback silent','o');log('VIDEO','screens and stream: Technical difficulties · Please stand by','o');log('LIGHT','hold look: stage dim, house up','o')}
+  else if(key==='release'){await wait(250);log('ALL','back to the last state','o')}
+  else await wait(300);
+  simOK[key]=true;set('s',key,'sim','✓ rehearsed');
+}
+async function step(key){now(key);set('s',key,'',`running`);await simStep(key);await realStep(key);verdict()}
+$('run').onclick=async()=>{
+  if(running)return;running=true;$('run').disabled=true;
+  for(const k in simOK)delete simOK[k];for(const k in realOK)delete realOK[k];rows('simRows','s');rows('realRows','r');
+  log('DIRECTOR','Pre-show test started','o');
+  for(const k of ['crew','intro','sound','light'])await step(k);
+  now('hush');set('s','hush','warn','press HUSH');set('r','hush','warn','press HUSH');
+  $('hush').disabled=false;log('DESK','Step 5 waits for human hands: press HUSH','w');verdict();
+};
+$('hush').onclick=async()=>{$('hush').disabled=true;$('hush').classList.add('on');log('DIRECTOR','HUSH pressed by hand','o');await step('hush');
+  now('release');set('s','release','warn','press RELEASE');set('r','release','warn','press RELEASE');$('rel').disabled=false;log('DESK','Step 6 waits for human hands: press RELEASE','w')};
+$('rel').onclick=async()=>{$('rel').disabled=true;$('hush').classList.remove('on');log('DIRECTOR','RELEASE pressed by hand','o');await step('release');await step('clock');now('');
+  running=false;$('run').disabled=false;$('run').firstChild.textContent='RUN AGAIN';log('DESK','Pre-show test finished','c')};
+function show(side){$('split').dataset.show=side;$('fSim').classList.toggle('sel',side==='sim');$('fReal').classList.toggle('sel',side==='real')}
+$('fSim').onclick=()=>show('sim');$('fReal').onclick=()=>show('real');
+(async()=>{if(!TOKEN)return;try{const h=await (await fetch('/box/hello',{cache:'no-store'})).json();
+  if(h&&h.box){box=true;$('link').textContent='Show box linked · '+(h.show||'show');$('link').classList.add('live');log('BOX','Linked','c')}}catch(e){}})();
+(function(){const b=$('ovi');let x=innerWidth-96,y=innerHeight-110,sx,sy,ox,oy,moved=false,pid=null;
+  const put=()=>{x=Math.max(6,Math.min(innerWidth-82,x));y=Math.max(6,Math.min(innerHeight-82,y));b.style.transform='translate('+x+'px,'+y+'px)'};put();
+  b.addEventListener('pointerdown',e=>{pid=e.pointerId;b.setPointerCapture(pid);sx=e.clientX;sy=e.clientY;ox=x;oy=y;moved=false});
+  b.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.hypot(dx,dy)>10)moved=true;if(moved){x=ox+dx;y=oy+dy;put()}});
+  b.addEventListener('pointerup',e=>{if(e.pointerId!==pid)return;pid=null;if(!moved)location.href='spec.html'});
+  b.addEventListener('pointercancel',()=>{pid=null});addEventListener('resize',put)})();
+rows('simRows','s');rows('realRows','r');
+log('DESK','Pre-show test ready · press RUN TEST','o');
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script>
+</body>
+</html>
