@@ -37,6 +37,7 @@ Desk drives a Q-SYS Core in **Q-SYS Designer, Emulate mode**, through the show b
 - Open question: department colours differ between the splash (SOUND red, CAMERA blue) and `dept.js` (SOUND dark blue, VIDEO cherry red). The bench follows the splash. Ovi to decide.
 
 ## Rules that don't change
+- Dec 13: IUDC spec v0.2 (`connector/spec.html`, 14 pages) and CONNECTORS.md: HUSH protocol (sound silent, screens and stream slate "Technical difficulties · Please stand by", lights to a safe hold look, human release; both ways through every connector; per-device proof; priority over cues) and the physical HUSH key (USB, flip cover, one keyboard key; wired backup). Next: the Desk listens for that key (desk.js, too big for the connector push: needs another route).
 - Vendor-neutral: the desk speaks its own actions (sound, video, lights); each brand is one connector on the show box, speaking that gear natively (no adapting, no converting). Any brand can connect, none is built in. No single-vendor code in the desk. The open standard: CONNECTORS.md (name: IUDC, iudc.io) and `connector/spec.html`.
 - HUSH and Blackout: human only, never in the grammar.
 - Claude never suggests or predicts during a show. It verifies and settles the next step with the Director.

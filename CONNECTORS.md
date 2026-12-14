@@ -1,4 +1,4 @@
-# IUDC · The Standard Connector
+# IUDC (Intelligent Universal Digital Connector) · The Standard Connector
 
 The open standard behind Director's Desk, free for everybody to build to · [iudc.io](https://iudc.io)
 
@@ -34,6 +34,23 @@ Connected, lost, or refusing, and why, in one line the crew can read
 
 **5 · Respect the human keys**
 HUSH, Blackout and Fade to black belong to people. No connector, no brand and no AI can press them
+
+## The HUSH protocol
+
+One key stops the show safely: stop, protect the audience, stay ready to resume
+
+- **Sound:** every microphone, remote feed and playback goes silent
+- **Video:** every screen and the stream show *Technical difficulties · Please stand by*. Recording keeps running
+- **Lights:** a safe hold look, never black: stage dims, house lights up. Exit and emergency lights are never touched
+- **Release:** a human only, with one deliberate press. Nothing resumes by itself
+
+**Both ways.** The Desk sends one HUSH and each maker's connector carries it out natively, using the gear's own mute-all where it has one. When a device raises its own emergency mute, its connector reports it up, and the Director decides whether to make it global
+
+**Proof.** Every device confirms its hold state. The Desk shows SOUND, LIGHT and VIDEO turning green, row by row
+
+**Priority.** HUSH beats every cue in flight. Nothing fires while it holds
+
+**A key for the hand.** A physical HUSH key with a flip cover: lift, then press, so nothing on the glass can trigger it by mistake. It plugs into the tablet or the show box by USB and appears as a single keyboard key, no driver. A wired contact also runs into the sound processor and the lighting console's stored hold look, so HUSH works even if every network fails. The on-screen HUSH stays as a second path
 
 ## Equal at control
 
