@@ -6,7 +6,7 @@
 (function(){
 const $=s=>document.querySelector(s);
 const desk=()=>window.deskAPI||{log(){},toast(){}};
-const on=()=>{try{return localStorage.getItem('desk.humor')!=='0';}catch(_){return true;}};
+const on=()=>{try{return localStorage.getItem('desk.humor')==='1';}catch(_){return false;}};
 const onAir=()=>{const t=$('#tStream');return !!(t&&t.classList.contains('on-red'));};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 

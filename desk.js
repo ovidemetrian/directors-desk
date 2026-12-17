@@ -248,7 +248,7 @@ function lxShade(g,k,W,H){
 /* ---------- The bubble: AI OFF · WATCH · ON, the clue, and ARE YOU SURE? ---------- */
 const AI_LABEL={off:'OFF · me alone',watch:'WATCH · looks, never acts',on:'ON · works with you'};
 const AI_RANK={off:0,watch:1,on:2};
-let humor=true; try{humor=localStorage.getItem('desk.humor')!=='0';}catch(_){}
+let humor=false; try{humor=localStorage.getItem('desk.humor')==='1';}catch(_){} /* humor starts OFF: a first visit opens straight to work; the Green Room is one switch away */
 let lastAI=null, watchMute=false, claudeAvail={on:false,txt:'Claude…'};
 function aiMode(){return S.ai||'on';}
 function setAi(m){const cur=aiMode(); if(m===cur)return;

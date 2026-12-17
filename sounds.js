@@ -11,7 +11,7 @@
 const $=s=>document.querySelector(s);
 let ac=null;
 const on=()=>{try{return localStorage.getItem('desk.sounds')!=='0';}catch(_){return true;}};
-const fun=()=>{try{return localStorage.getItem('desk.humor')!=='0';}catch(_){return true;}};
+const fun=()=>{try{return localStorage.getItem('desk.humor')==='1';}catch(_){return false;}};
 const onAir=()=>{const t=$('#tStream');return !!(t&&t.classList.contains('on-red'));};
 function ctx(){if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=new A();}if(ac.state==='suspended')ac.resume();return ac;}
 /* phones only allow sound after a touch: wake the engine on the first one */

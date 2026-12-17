@@ -43,7 +43,7 @@ const items=()=>ALL.filter(x=>x[5].split(' ').includes(showId())).map(x=>{const 
   return {id:x[0],tier:x[1],name:x[2],fall:x[3],opt:x[4],ok:s.ok,drop:s.drop};});
 const live=()=>items().filter(i=>!i.drop);
 const chain=n=>(Math.pow(PART,n)*100).toFixed(1);
-const fun=()=>{try{return localStorage.getItem('desk.humor')!=='0';}catch(_){return true;}};
+const fun=()=>{try{return localStorage.getItem('desk.humor')==='1';}catch(_){return false;}};
 const leg=()=>fun()&&window.theatre?window.theatre.leg():null; /* Break a leg / Merde / Toi toi toi / Chookas */
 
 /* Style + button, injected so the page markup stays as it is */
